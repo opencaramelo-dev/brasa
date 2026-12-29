@@ -110,11 +110,17 @@ export const App: React.FC = () => {
       const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(
         now.getMinutes()
       ).padStart(2, '0')}`;
-      const today = now.toISOString().slice(0, 10);
+      // Local date (toISOString would use UTC and flip the day early in UTC-3)
+      const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(
+        2,
+        '0'
+      )}-${String(now.getDate()).padStart(2, '0')}`;
       const lastSent = getCookie('dailyspark_last_notified');
 
+      // ">=" instead of "===": background tabs throttle timers (≥1 min),
+      // so an exact-minute match can be missed. lastSent prevents repeats.
       if (
-        hhmm === notifyTime &&
+        hhmm >= notifyTime &&
         lastSent !== today &&
         'Notification' in window &&
         Notification.permission === 'granted'
@@ -125,6 +131,7 @@ export const App: React.FC = () => {
         setCookie('dailyspark_last_notified', today);
       }
     };
+    check();
     const id = window.setInterval(check, 25_000);
     return () => window.clearInterval(id);
   }, [notifyEnabled, notifyTime, todayQuote]);
@@ -204,6 +211,15 @@ export const App: React.FC = () => {
     }
     setCookie('dailyspark_notify_time', notifyTime);
     setCookie('dailyspark_notify_enabled', '1');
+    // If today's time already passed, start tomorrow (avoid an instant fire)
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    if (`${pad(now.getHours())}:${pad(now.getMinutes())}` > notifyTime) {
+      setCookie(
+        'dailyspark_last_notified',
+        `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
+      );
+    }
     setNotifyEnabled(true);
     setNotifyStatus(`Lembrete salvo nos cookies para todos os dias às ${notifyTime}.`);
     showToast(`Notificação ativada para ${notifyTime}!`);
@@ -221,15 +237,48 @@ export const App: React.FC = () => {
       setNotifyStatus('Seu navegador não suporta notificações.');
       return;
     }
+    if (!window.isSecureContext) {
+      setNotifyStatus(
+        `Contexto inseguro (${window.location.origin}). Acesse via http://localhost ou HTTPS.`
+      );
+      return;
+    }
     let perm = Notification.permission;
     if (perm === 'default') perm = await Notification.requestPermission();
-    if (perm === 'granted') {
-      new Notification('✨ DailySpark — Teste de Notificação', {
+    if (perm !== 'granted') {
+      setNotifyStatus(
+        `Permissão do site: "${perm}". Clique no ícone à esquerda da URL → Notificações → Permitir e recarregue.`
+      );
+      return;
+    }
+    try {
+      const n = new Notification('✨ DailySpark — Teste de Notificação', {
         body: `“${todayQuote.text}” — ${todayQuote.author}`,
+        tag: `dailyspark-test-${Date.now()}`,
       });
+      setNotifyStatus('Permissão "granted" — notificação enviada ao sistema, aguardando…');
+      let shown = false;
+      n.onshow = () => {
+        shown = true;
+        setNotifyStatus(
+          'O navegador confirmou a exibição (evento "show"). Se não apareceu, o macOS está ocultando: verifique Ajustes do Sistema → Notificações → [seu navegador] e o modo Foco.'
+        );
+      };
+      n.onerror = () => {
+        setNotifyStatus('O navegador retornou erro ao exibir a notificação (evento "error").');
+      };
+      window.setTimeout(() => {
+        if (!shown) {
+          setNotifyStatus(
+            'Permissão "granted", mas o navegador não confirmou a exibição. Provável bloqueio no sistema operacional (Ajustes do Sistema → Notificações → [seu navegador]).'
+          );
+        }
+      }, 3000);
       showToast('Notificação de teste disparada!');
-    } else {
-      setNotifyStatus('Autorize as notificações no navegador para testar.');
+    } catch (err) {
+      setNotifyStatus(
+        `Falha ao criar a notificação: ${err instanceof Error ? err.message : String(err)}`
+      );
     }
   }, [todayQuote, showToast]);
 
