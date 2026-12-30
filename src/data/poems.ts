@@ -13,8 +13,8 @@ interface LocalizedPoem {
 
 const DANIEL_LINKEDIN: AuthorSocial = {
   network: 'LinkedIn',
-  handle: '@danieldmelo',
-  url: 'https://www.linkedin.com/in/danieldmelo/',
+  handle: '@danieldneto',
+  url: 'https://www.linkedin.com/in/danieldneto/',
 };
 
 const RAW_POEMS: LocalizedPoem[] = [

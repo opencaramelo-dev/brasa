@@ -653,7 +653,7 @@
 
 ## Se o pensamento move montanhas, a dedicação move galáxias!
 - **Autor:** Daniel Douglas Melo Gomes Neto
-- **Rede:** LinkedIn (@danieldmelo)
+- **Rede:** LinkedIn (@danieldneto)
 - **Categoria:** Disciplina
 - **Data:** 2020-03-08
 - **Destaque:** sim
@@ -661,7 +661,7 @@
 
 ## Aprendemos com a derrota para que a próxima vitória seja mais emocionante.
 - **Autor:** Daniel Douglas Melo Gomes Neto
-- **Rede:** LinkedIn (@danieldmelo)
+- **Rede:** LinkedIn (@danieldneto)
 - **Categoria:** Superação
 - **Data:** 2020-03-08
 - **Destaque:** sim
@@ -669,7 +669,7 @@
 
 ## Sonhar é bom, só cuidado com os aviões.
 - **Autor:** Daniel Douglas Melo Gomes Neto
-- **Rede:** LinkedIn (@danieldmelo)
+- **Rede:** LinkedIn (@danieldneto)
 - **Categoria:** Inspiração
 - **Data:** 2020-03-08
 - **Destaque:** não
@@ -677,7 +677,7 @@
 
 ## O céu não é o limite: não reduza, restrinja ou diminua o seu conhecimento — explore-o até as galáxias!
 - **Autor:** Daniel Douglas Melo Gomes Neto
-- **Rede:** LinkedIn (@danieldmelo)
+- **Rede:** LinkedIn (@danieldneto)
 - **Categoria:** Sabedoria
 - **Data:** 2020-03-08
 - **Destaque:** sim
@@ -685,7 +685,7 @@
 
 ## A vida é como uma corda: às vezes ela segue reto sem problemas, às vezes quebra muito cedo, às vezes queima e fica manchada, e muitas das vezes dá nós que o tempo tira.
 - **Autor:** Daniel Douglas Melo Gomes Neto
-- **Rede:** LinkedIn (@danieldmelo)
+- **Rede:** LinkedIn (@danieldneto)
 - **Categoria:** Superação
 - **Data:** 2020-03-08
 - **Destaque:** sim
@@ -693,7 +693,7 @@
 
 ## A relação do conhecimento e da preguiça é como uma balança: se um pender, o outro sobe.
 - **Autor:** Daniel Douglas Melo Gomes Neto
-- **Rede:** LinkedIn (@danieldmelo)
+- **Rede:** LinkedIn (@danieldneto)
 - **Categoria:** Disciplina
 - **Data:** 2020-03-14
 - **Destaque:** não
@@ -701,7 +701,7 @@
 
 ## Pensar é como comer: se exagerar passa mal e se faltar passa fome.
 - **Autor:** Daniel Douglas Melo Gomes Neto
-- **Rede:** LinkedIn (@danieldmelo)
+- **Rede:** LinkedIn (@danieldneto)
 - **Categoria:** Clareza
 - **Data:** 2020-03-14
 - **Destaque:** sim
@@ -709,7 +709,7 @@
 
 ## A vida funciona como uma árvore: os frutos brotam, florescem, amadurecem e caem no final, dando lugar a um novo.
 - **Autor:** Daniel Douglas Melo Gomes Neto
-- **Rede:** LinkedIn (@danieldmelo)
+- **Rede:** LinkedIn (@danieldneto)
 - **Categoria:** Recomeço
 - **Data:** 2020-03-14
 - **Destaque:** sim
