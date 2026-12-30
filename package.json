@@ -1,9 +1,9 @@
 {
-  "name": "daily-spark",
+  "name": "brasa",
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "DailySpark — Dose diária de inspiração alimentada por Markdown e RSS, 100% estática e ultraleve.",
+  "description": "Brasa — Uma brasa diária de clareza e inspiração em Markdown e RSS, 100% estática e minimalista.",
   "scripts": {
     "dev": "vite",
     "rss": "node scripts/generate-rss.mjs",

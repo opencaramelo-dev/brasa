@@ -1,16 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import {
-  Bell,
-  Check,
-  Copy,
-  ExternalLink,
-  Rss,
-  Sparkles,
-} from 'lucide-react';
-import type { Quote } from '../types/quote';
-import { ALL_QUOTES } from '../data/quotes';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import type { Lang, Quote } from '../types/quote';
+import { getQuotes } from '../data/quotes';
+import { BRAND } from '../brand';
+import { UI } from '../i18n/translations';
+import { AiBadge } from '../components/AiBadge';
 
 interface RssAndRemindersPageProps {
+  lang: Lang;
   todayQuote: Quote;
   notifyEnabled: boolean;
   notifyTime: string;
@@ -22,22 +19,8 @@ interface RssAndRemindersPageProps {
   onNotify: (msg: string) => void;
 }
 
-const RSS_READERS = [
-  {
-    name: 'Feedly / Inoreader / NetNewsWire',
-    desc: 'Cole a URL do feed para receber cada nova frase adicionada ao Markdown direto na sua caixa de leitura.',
-  },
-  {
-    name: 'Slack, Discord ou Telegram',
-    desc: 'Conecte o /rss.xml a um bot RSS ou webhook para publicar inspiração diária no canal da sua equipe.',
-  },
-  {
-    name: 'Apple Shortcuts / Automação',
-    desc: 'Leia o XML automaticamente todas as manhãs e exiba uma notificação nativa no iPhone, iPad ou Mac.',
-  },
-];
-
 export const RssAndRemindersPage: React.FC<RssAndRemindersPageProps> = ({
+  lang,
   todayQuote,
   notifyEnabled,
   notifyTime,
@@ -48,110 +31,88 @@ export const RssAndRemindersPage: React.FC<RssAndRemindersPageProps> = ({
   onTestNotification,
   onNotify,
 }) => {
+  const t = UI[lang].rss;
   const [copiedUrl, setCopiedUrl] = useState(false);
 
   const rssUrl = useMemo(() => {
-    if (typeof window === 'undefined') return '/rss.xml';
+    if (typeof window === 'undefined') return `${BRAND.siteUrl}/rss.xml`;
     return `${window.location.origin}/rss.xml`;
   }, []);
 
   const latestFeedItems = useMemo(
-    () => [...ALL_QUOTES].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5),
-    []
+    () => [...getQuotes(lang)].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5),
+    [lang]
   );
 
   const handleCopyRssUrl = async () => {
     try {
       await navigator.clipboard.writeText(rssUrl);
       setCopiedUrl(true);
-      onNotify('URL do feed RSS copiada!');
+      onNotify(t.urlCopied);
       setTimeout(() => setCopiedUrl(false), 2000);
     } catch {
-      onNotify('Não foi possível copiar automaticamente.');
+      onNotify(t.copyError);
     }
   };
 
   return (
     <div className="page-stack">
-      <header className="page-hero animate-rise">
-        <span className="hero-kicker">
-          <Rss size={13} /> Feed RSS & Alertas Locais
-        </span>
-        <h1>Acompanhe do seu jeito, sem cadastro</h1>
+      <header className="page-head fade-in">
+        <span className="eyebrow">{t.eyebrow}</span>
+        <h1>{t.title}</h1>
         <p>
-          O DailySpark gera automaticamente um feed <strong>RSS 2.0</strong> válido a partir do
-          arquivo Markdown e oferece lembretes locais no navegador salvos em cookies.
+          {t.subtitlePrefix && `${t.subtitlePrefix} `}
+          <strong>{BRAND.name}</strong> {t.subtitleMid} <strong>RSS 2.0</strong> {t.subtitleSuffix}
         </p>
       </header>
 
-      <section className="two-col-layout">
-        {/* RSS Card */}
-        <div className="glass-panel animate-rise" style={{ animationDelay: '70ms' }}>
+      <section className="two-col fade-in">
+        {/* RSS Panel */}
+        <div className="panel">
           <div className="panel-head">
-            <div className="feature-icon amber">
-              <Rss size={20} />
-            </div>
-            <div>
-              <h2>Feed RSS Nativo</h2>
-              <p>Atualizado automaticamente a cada nova frase no Markdown.</p>
-            </div>
+            <span className="eyebrow">{t.rssEyebrow}</span>
+            <h2>{t.rssTitle}</h2>
+            <p>{t.rssDesc}</p>
           </div>
 
-          <div className="rss-url-box">
+          <div className="url-box">
             <code>{rssUrl}</code>
-            <div className="rss-url-actions">
-              <button
-                type="button"
-                className="btn btn-primary btn-sm"
-                onClick={handleCopyRssUrl}
-              >
+            <div className="inline-actions">
+              <button type="button" className="btn btn-solid btn-sm" onClick={handleCopyRssUrl}>
                 {copiedUrl ? <Check size={14} /> : <Copy size={14} />}
-                {copiedUrl ? 'Copiado!' : 'Copiar URL'}
+                {copiedUrl ? t.copied : t.copyUrl}
               </button>
-              <a
-                href="/rss.xml"
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-secondary btn-sm"
-              >
-                <ExternalLink size={14} /> Abrir XML
+              <a href="/rss.xml" target="_blank" rel="noreferrer" className="btn btn-line btn-sm">
+                {t.openXml} <ArrowUpRight size={14} />
               </a>
             </div>
           </div>
 
-          <div className="guide-list">
-            {RSS_READERS.map((r) => (
-              <div className="guide-item" key={r.name}>
+          <ul className="plain-list">
+            {t.readers.map((r) => (
+              <li key={r.name}>
                 <strong>{r.name}</strong>
                 <p>{r.desc}</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
-        {/* Browser Notifications Card */}
-        <div className="glass-panel animate-rise" style={{ animationDelay: '130ms' }}>
+        {/* Browser Notifications Panel */}
+        <div className="panel">
           <div className="panel-head">
-            <div className="feature-icon sky">
-              <Bell size={20} />
-            </div>
-            <div>
-              <h2>Notificação no Navegador</h2>
-              <p>Preferência salva em cookie local — zero servidor envolvido.</p>
-            </div>
+            <span className="eyebrow">{t.notifyEyebrow}</span>
+            <h2>{t.notifyTitle}</h2>
+            <p>{t.notifyDesc}</p>
           </div>
 
-          <div className="notify-status-banner">
-            <span className={`status-dot ${notifyEnabled ? 'is-on' : ''}`} />
-            <span>
-              {notifyEnabled
-                ? `Ativa diariamente às ${notifyTime}`
-                : 'Lembretes do navegador desativados'}
-            </span>
+          <div className="status-row">
+            <span className={`dot ${notifyEnabled ? 'is-on' : ''}`} />
+            <span>{notifyEnabled ? t.activeAt(notifyTime) : t.inactive}</span>
           </div>
 
-          <label className="field-group">
-            <span>Escolha o horário diário</span>
+          <label className="field">
+            <span>{t.dailyTime}</span>
             <input
               type="time"
               value={notifyTime}
@@ -159,39 +120,27 @@ export const RssAndRemindersPage: React.FC<RssAndRemindersPageProps> = ({
             />
           </label>
 
-          <div className="btn-inline-group">
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={onSaveBrowserNotify}
-            >
-              {notifyEnabled ? 'Atualizar Horário' : 'Ativar Notificação'}
+          <div className="inline-actions">
+            <button type="button" className="btn btn-solid" onClick={onSaveBrowserNotify}>
+              {notifyEnabled ? t.updateTime : t.enable}
             </button>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={onTestNotification}
-            >
-              Testar Agora
+            <button type="button" className="btn btn-line" onClick={onTestNotification}>
+              {t.testNow}
             </button>
             {notifyEnabled && (
-              <button
-                type="button"
-                className="btn btn-ghost"
-                onClick={onDisableBrowserNotify}
-              >
-                Pausar
+              <button type="button" className="btn btn-ghost" onClick={onDisableBrowserNotify}>
+                {t.pause}
               </button>
             )}
           </div>
 
-          {notifyStatus && <p className="inline-feedback">{notifyStatus}</p>}
+          {notifyStatus && <p className="feedback">{notifyStatus}</p>}
 
-          <div className="preview-notif">
-            <span className="preview-notif-label">
-              <Sparkles size={12} /> Prévia da notificação de hoje
-            </span>
-            <strong>✨ Frase do Dia — DailySpark</strong>
+          <div className="preview-box">
+            <span className="eyebrow">{t.previewEyebrow}</span>
+            <strong>
+              {t.previewTitle} — {BRAND.name}
+            </strong>
             <p>
               “{todayQuote.text}” — {todayQuote.author}
             </p>
@@ -199,30 +148,29 @@ export const RssAndRemindersPage: React.FC<RssAndRemindersPageProps> = ({
         </div>
       </section>
 
-      {/* Live RSS Feed Preview */}
-      <section className="glass-panel animate-rise" style={{ animationDelay: '170ms' }}>
-        <div className="section-header">
-          <div>
-            <h2>Prévia dos itens mais recentes no RSS</h2>
-            <p>Estes são os últimos itens publicados automaticamente em <code>/rss.xml</code>.</p>
-          </div>
-          <a href="/rss.xml" target="_blank" rel="noreferrer" className="text-link-btn">
-            Ver XML completo <ExternalLink size={14} />
+      {/* Latest RSS items */}
+      <section className="section fade-in">
+        <header className="section-head">
+          <span className="section-index">XML</span>
+          <h2>{t.latestTitle}</h2>
+          <a href="/rss.xml" target="_blank" rel="noreferrer" className="link-btn">
+            {t.openFull} <ArrowUpRight size={14} />
           </a>
-        </div>
+        </header>
 
-        <div className="rss-preview-list">
+        <ul className="feed-list">
           {latestFeedItems.map((item) => (
-            <div className="rss-preview-item" key={item.id}>
-              <div className="rss-preview-meta">
-                <span className="rss-cat">{item.category}</span>
+            <li key={item.id}>
+              <div className="feed-meta">
+                <span>{item.category}</span>
                 <span>{item.date}</span>
+                {item.aiGenerated && <AiBadge lang={lang} />}
               </div>
-              <p className="rss-preview-quote">“{item.text}”</p>
-              <span className="rss-preview-author">— {item.author}</span>
-            </div>
+              <p className="feed-quote">“{item.text}”</p>
+              <span className="feed-author">— {item.author}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     </div>
   );

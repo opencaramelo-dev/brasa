@@ -1,17 +1,13 @@
 import React, { useMemo } from 'react';
-import {
-  Bookmark,
-  Compass,
-  Download,
-  Flame,
-  Sparkles,
-  Trash2,
-} from 'lucide-react';
-import type { PageId, Quote } from '../types/quote';
-import { ALL_QUOTES } from '../data/quotes';
+import { ArrowRight, Download, Trash2 } from 'lucide-react';
+import type { Lang, PageId, Quote } from '../types/quote';
+import { getQuotes } from '../data/quotes';
+import { BRAND } from '../brand';
+import { UI } from '../i18n/translations';
 import { QuoteCard } from '../components/QuoteCard';
 
 interface FavoritesPageProps {
+  lang: Lang;
   favorites: string[];
   streak: number;
   totalVisits: number;
@@ -25,6 +21,7 @@ interface FavoritesPageProps {
 }
 
 export const FavoritesPage: React.FC<FavoritesPageProps> = ({
+  lang,
   favorites,
   streak,
   totalVisits,
@@ -36,21 +33,24 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
   onNavigate,
   onNotify,
 }) => {
+  const t = UI[lang].favorites;
+  const quotes = useMemo(() => getQuotes(lang), [lang]);
+
   const favoriteQuotes = useMemo(
-    () => ALL_QUOTES.filter((q) => favorites.includes(q.id)),
-    [favorites]
+    () => quotes.filter((q) => favorites.includes(q.id)),
+    [quotes, favorites]
   );
 
   const handleExportMarkdown = () => {
     if (favoriteQuotes.length === 0) return;
     const md = [
-      '# Minhas Frases Favoritas — DailySpark',
+      `# ${t.mdHeader} — ${BRAND.name}`,
       '',
       ...favoriteQuotes.flatMap((q) => [
         `## ${q.text}`,
-        `- **Autor:** ${q.author}`,
-        `- **Categoria:** ${q.category}`,
-        q.reflection ? `- **Reflexão:** ${q.reflection}` : '',
+        `- **${t.mdAuthor}:** ${q.author}`,
+        `- **${t.mdCategory}:** ${q.category}`,
+        q.reflection ? `- **${t.mdReflection}:** ${q.reflection}` : '',
         '',
       ]),
     ]
@@ -61,46 +61,32 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'meus-favoritos-dailyspark.md';
+    a.download = `${BRAND.slug}-saved-${lang}.md`;
     a.click();
     URL.revokeObjectURL(url);
-    onNotify('Arquivo Markdown com seus favoritos baixado!');
+    onNotify(t.mdDownloaded);
   };
 
   return (
     <div className="page-stack">
-      <header className="page-hero animate-rise">
-        <span className="hero-kicker">
-          <Bookmark size={13} /> Coleção Pessoal
-        </span>
-        <h1>Suas frases favoritas</h1>
-        <p>
-          Tudo fica salvo localmente no seu navegador com total privacidade. Exporte sua coleção em
-          Markdown quando quiser.
-        </p>
+      <header className="page-head fade-in">
+        <span className="eyebrow">{t.eyebrow}</span>
+        <h1>{t.title}</h1>
+        <p>{t.subtitle}</p>
       </header>
 
-      <section className="stats-row animate-rise" style={{ animationDelay: '70ms' }}>
-        <div className="stat-card">
-          <Bookmark size={18} className="stat-icon amber" />
-          <div>
-            <strong>{favoriteQuotes.length}</strong>
-            <span>Frases salvas</span>
-          </div>
+      <section className="stats-row cols-3 fade-in">
+        <div className="stat">
+          <strong>{favoriteQuotes.length}</strong>
+          <span>{favoriteQuotes.length === 1 ? t.savedOne : t.savedMany}</span>
         </div>
-        <div className="stat-card">
-          <Flame size={18} className="stat-icon rose" />
-          <div>
-            <strong>{streak}</strong>
-            <span>{streak === 1 ? 'Dia de sequência' : 'Dias de sequência'}</span>
-          </div>
+        <div className="stat">
+          <strong>{streak}</strong>
+          <span>{streak === 1 ? t.streakOne : t.streakMany}</span>
         </div>
-        <div className="stat-card">
-          <Sparkles size={18} className="stat-icon sky" />
-          <div>
-            <strong>{totalVisits}</strong>
-            <span>{totalVisits === 1 ? 'Dia visitado' : 'Dias visitados'}</span>
-          </div>
+        <div className="stat">
+          <strong>{totalVisits}</strong>
+          <span>{totalVisits === 1 ? t.visitOne : t.visitMany}</span>
         </div>
       </section>
 
@@ -108,41 +94,25 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
         <div className="results-bar">
           <span>
             <strong>{favoriteQuotes.length}</strong>{' '}
-            {favoriteQuotes.length === 1 ? 'frase guardada' : 'frases guardadas'}
+            {favoriteQuotes.length === 1 ? t.keptOne : t.keptMany}
           </span>
-          <div className="btn-inline-group">
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={handleExportMarkdown}
-            >
-              <Download size={14} /> Exportar .md
+          <div className="inline-actions">
+            <button type="button" className="btn btn-line btn-sm" onClick={handleExportMarkdown}>
+              <Download size={14} /> {t.exportMd}
             </button>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={onClearFavorites}
-            >
-              <Trash2 size={14} /> Limpar tudo
+            <button type="button" className="btn btn-ghost btn-sm" onClick={onClearFavorites}>
+              <Trash2 size={14} /> {t.clearAll}
             </button>
           </div>
         </div>
       )}
 
       {favoriteQuotes.length === 0 ? (
-        <div className="empty-state animate-rise">
-          <Bookmark size={30} />
-          <h3>Sua coleção ainda está vazia</h3>
-          <p>
-            Clique no ícone de marcador em qualquer frase para guardá-la aqui e revisitar nos dias
-            em que precisar de um empurrão.
-          </p>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => onNavigate('explorar')}
-          >
-            <Compass size={15} /> Explorar o Acervo
+        <div className="empty-state fade-in">
+          <h3>{t.emptyTitle}</h3>
+          <p>{t.emptyDesc}</p>
+          <button type="button" className="btn btn-solid" onClick={() => onNavigate('explorar')}>
+            {t.exploreBtn} <ArrowRight size={15} />
           </button>
         </div>
       ) : (
@@ -150,6 +120,7 @@ export const FavoritesPage: React.FC<FavoritesPageProps> = ({
           {favoriteQuotes.map((q, idx) => (
             <QuoteCard
               key={q.id}
+              lang={lang}
               quote={q}
               index={idx}
               isFavorite

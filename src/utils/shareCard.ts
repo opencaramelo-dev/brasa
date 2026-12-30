@@ -1,5 +1,7 @@
-import type { Quote } from '../types/quote';
-import { getCategoryAccent } from '../data/quotes';
+import type { Lang, Quote, ThemeMode } from '../types/quote';
+import { BRAND } from '../brand';
+import { UI } from '../i18n/translations';
+import { formatDisplayDate } from './dates';
 
 function wrapLines(
   ctx: CanvasRenderingContext2D,
@@ -23,7 +25,54 @@ function wrapLines(
   return lines;
 }
 
-export function downloadQuoteCard(quote: Quote): void {
+const CARD_PALETTES: Record<
+  ThemeMode,
+  { bg: string; panel?: string; ink: string; muted: string; line: string; accent: string; font: string; uiFont: string }
+> = {
+  light: {
+    bg: '#faf8f5',
+    ink: '#141311',
+    muted: '#6c6860',
+    line: 'rgba(20, 19, 17, 0.14)',
+    accent: '#c2410c',
+    font: '"Fraunces", Georgia, serif',
+    uiFont: '"Plus Jakarta Sans", system-ui, sans-serif',
+  },
+  dark: {
+    bg: '#111110',
+    ink: '#f2f0ec',
+    muted: '#9e9b94',
+    line: 'rgba(242, 240, 236, 0.14)',
+    accent: '#e8683a',
+    font: '"Fraunces", Georgia, serif',
+    uiFont: '"Plus Jakarta Sans", system-ui, sans-serif',
+  },
+  win98: {
+    bg: '#008080',
+    panel: '#c0c0c0',
+    ink: '#000000',
+    muted: '#2f2f2f',
+    line: '#808080',
+    accent: '#000080',
+    font: 'Tahoma, "MS Sans Serif", Arial, sans-serif',
+    uiFont: 'Tahoma, "MS Sans Serif", Arial, sans-serif',
+  },
+  linux: {
+    bg: '#050a06',
+    ink: '#33ff77',
+    muted: '#1eb854',
+    line: 'rgba(0, 255, 102, 0.34)',
+    accent: '#00ff66',
+    font: 'ui-monospace, Menlo, Consolas, monospace',
+    uiFont: 'ui-monospace, Menlo, Consolas, monospace',
+  },
+};
+
+export function downloadQuoteCard(
+  quote: Quote,
+  theme: ThemeMode = 'light',
+  lang: Lang = 'pt-br'
+): void {
   const size = 1080;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -31,89 +80,109 @@ export function downloadQuoteCard(quote: Quote): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const accent = getCategoryAccent(quote.category);
+  const p = CARD_PALETTES[theme] || CARD_PALETTES.light;
+  const aiLabel = UI[lang].ai.badge;
 
-  // Dark editorial gradient background
-  const bg = ctx.createLinearGradient(0, 0, size, size);
-  bg.addColorStop(0, '#0b0d14');
-  bg.addColorStop(0.55, '#131726');
-  bg.addColorStop(1, '#090b10');
-  ctx.fillStyle = bg;
+  ctx.fillStyle = p.bg;
   ctx.fillRect(0, 0, size, size);
 
-  // Ambient glow orb 1
-  const orb1 = ctx.createRadialGradient(220, 180, 10, 220, 180, 420);
-  orb1.addColorStop(0, `${accent}36`);
-  orb1.addColorStop(1, 'transparent');
-  ctx.fillStyle = orb1;
-  ctx.fillRect(0, 0, size, size);
+  if (theme === 'win98' && p.panel) {
+    // Classic Win98 window box with navy titlebar
+    ctx.fillStyle = p.panel;
+    ctx.fillRect(56, 56, size - 112, size - 112);
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(56, size - 56);
+    ctx.lineTo(56, 56);
+    ctx.lineTo(size - 56, 56);
+    ctx.stroke();
+    ctx.strokeStyle = '#404040';
+    ctx.beginPath();
+    ctx.moveTo(size - 56, 56);
+    ctx.lineTo(size - 56, size - 56);
+    ctx.lineTo(56, size - 56);
+    ctx.stroke();
 
-  // Ambient glow orb 2
-  const orb2 = ctx.createRadialGradient(880, 880, 10, 880, 880, 460);
-  orb2.addColorStop(0, 'rgba(236, 72, 153, 0.16)');
-  orb2.addColorStop(1, 'transparent');
-  ctx.fillStyle = orb2;
-  ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = p.accent;
+    ctx.fillRect(66, 66, size - 132, 54);
+    ctx.font = `700 22px ${p.uiFont}`;
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(`BRASA.EXE — ${quote.category.toUpperCase()}`, 86, 93);
+  } else {
+    ctx.strokeStyle = p.line;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(56, 56, size - 112, size - 112);
+  }
 
-  // Outer frame
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.roundRect(56, 56, size - 112, size - 112, 36);
-  ctx.stroke();
-
-  // Category pill
-  ctx.font = '600 24px "Plus Jakarta Sans", system-ui, sans-serif';
-  const catText = quote.category.toUpperCase();
-  const catWidth = ctx.measureText(catText).width + 52;
-  const catX = (size - catWidth) / 2;
-  ctx.fillStyle = `${accent}24`;
-  ctx.beginPath();
-  ctx.roundRect(catX, 148, catWidth, 50, 999);
-  ctx.fill();
-  ctx.strokeStyle = `${accent}66`;
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  ctx.fillStyle = accent;
-  ctx.textAlign = 'center';
+  const topY = theme === 'win98' ? 168 : 132;
+  ctx.font = `600 22px ${p.uiFont}`;
+  ctx.fillStyle = p.muted;
+  ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(catText, size / 2, 174);
+  const topLeft = quote.aiGenerated
+    ? `${quote.category.toUpperCase()}  ·  [${aiLabel}]`
+    : quote.category.toUpperCase();
+  ctx.fillText(topLeft, 110, topY);
 
-  // Opening quotation mark
-  ctx.font = 'italic 600 130px "Fraunces", Georgia, serif';
-  ctx.fillStyle = `${accent}38`;
-  ctx.fillText('“', size / 2, 305);
+  ctx.textAlign = 'right';
+  ctx.fillText(`#${String(quote.index).padStart(2, '0')}`, size - 110, topY);
 
-  // Quote text
-  ctx.font = '600 54px "Fraunces", Georgia, serif';
-  ctx.fillStyle = '#f8fafc';
-  const lines = wrapLines(ctx, quote.text, size - 240);
-  const lineHeight = 76;
-  const startY = size / 2 - ((lines.length - 1) * lineHeight) / 2 + 12;
+  ctx.strokeStyle = p.line;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(110, topY + 42);
+  ctx.lineTo(size - 110, topY + 42);
+  ctx.stroke();
 
-  lines.forEach((line, i) => {
-    ctx.fillText(line, size / 2, startY + i * lineHeight);
+  ctx.textAlign = 'left';
+  ctx.font = `${theme === 'linux' ? '500 44px' : '400 54px'} ${p.font}`;
+  ctx.fillStyle = p.ink;
+  const lines = wrapLines(ctx, `“${quote.text}”`, size - 220);
+  const lineHeight = theme === 'linux' ? 66 : 78;
+  const blockHeight = lines.length * lineHeight;
+  const startY = (size - blockHeight) / 2 + 14;
+
+  lines.forEach((l, i) => {
+    ctx.fillText(l, 110, startY + i * lineHeight);
   });
 
-  // Author
-  const authorY = startY + lines.length * lineHeight + 48;
-  ctx.font = '500 30px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#cbd5e1';
-  ctx.fillText(`— ${quote.author}`, size / 2, authorY);
+  ctx.font = `500 26px ${p.uiFont}`;
+  ctx.fillStyle = p.muted;
+  const dateText = quote.date ? formatDisplayDate(quote.date, UI[lang].locale) : '';
+  const socialText = quote.authorSocial
+    ? `${quote.authorSocial.handle} (${quote.authorSocial.network})`
+    : '';
+  const authorMeta = [dateText, socialText].filter(Boolean).join(' · ');
+  ctx.fillText(
+    authorMeta ? `— ${quote.author} · ${authorMeta}` : `— ${quote.author}`,
+    110,
+    startY + blockHeight + 36
+  );
 
-  // Footer branding
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+  ctx.strokeStyle = p.line;
   ctx.beginPath();
-  ctx.moveTo(220, size - 150);
-  ctx.lineTo(size - 220, size - 150);
+  ctx.moveTo(110, size - 156);
+  ctx.lineTo(size - 110, size - 156);
   ctx.stroke();
 
-  ctx.font = '700 24px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#fde68a';
-  ctx.fillText('✦ DAILYSPARK', size / 2, size - 104);
+  ctx.font = `600 30px ${p.font}`;
+  ctx.fillStyle = p.ink;
+  ctx.textAlign = 'left';
+  ctx.fillText(BRAND.name, 110, size - 108);
+  const brandW = ctx.measureText(BRAND.name).width;
+  ctx.fillStyle = p.accent;
+  ctx.fillText('*', 110 + brandW + 2, size - 108);
+
+  ctx.font = `500 20px ${p.uiFont}`;
+  ctx.fillStyle = p.muted;
+  ctx.textAlign = 'right';
+  ctx.fillText('brasa.opencaramelo.com', size - 110, size - 108);
 
   const link = document.createElement('a');
-  link.download = `dailyspark-${quote.id}.png`;
+  link.download = `${BRAND.slug}-${lang}-${quote.id}.png`;
   link.href = canvas.toDataURL('image/png');
   link.click();
 }

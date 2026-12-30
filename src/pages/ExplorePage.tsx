@@ -1,16 +1,12 @@
-import React, { useMemo, useState } from 'react';
-import {
-  Compass,
-  Search,
-  Shuffle,
-  Sparkles,
-  X,
-} from 'lucide-react';
-import type { Quote } from '../types/quote';
-import { ALL_QUOTES, CATEGORIES } from '../data/quotes';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Search, Shuffle, X } from 'lucide-react';
+import type { Lang, Quote } from '../types/quote';
+import { getCategories, getQuotes } from '../data/quotes';
+import { UI } from '../i18n/translations';
 import { QuoteCard } from '../components/QuoteCard';
 
 interface ExplorePageProps {
+  lang: Lang;
   initialCategory?: string;
   favorites: string[];
   onToggleFavorite: (id: string) => void;
@@ -22,24 +18,34 @@ interface ExplorePageProps {
 type SortMode = 'recent' | 'alpha' | 'random';
 
 export const ExplorePage: React.FC<ExplorePageProps> = ({
-  initialCategory = 'Todas',
+  lang,
+  initialCategory = 'ALL',
   favorites,
   onToggleFavorite,
   onCopy,
   onDownload,
   onFocus,
 }) => {
+  const t = UI[lang].explore;
+  const locale = UI[lang].locale;
+  const quotes = useMemo(() => getQuotes(lang), [lang]);
+  const categories = useMemo(() => getCategories(lang), [lang]);
+
   const [query, setQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory || 'Todas');
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory || 'ALL');
   const [onlyFeatured, setOnlyFeatured] = useState(false);
   const [sortMode, setSortMode] = useState<SortMode>('recent');
   const [shuffleSeed, setShuffleSeed] = useState(0);
 
+  useEffect(() => {
+    setSelectedCategory(initialCategory || 'ALL');
+  }, [initialCategory]);
+
   const filteredQuotes = useMemo(() => {
     const qLower = query.trim().toLowerCase();
 
-    const list = ALL_QUOTES.filter((item) => {
-      if (selectedCategory !== 'Todas' && item.category !== selectedCategory) {
+    const list = quotes.filter((item) => {
+      if (selectedCategory !== 'ALL' && item.categoryKey !== selectedCategory) {
         return false;
       }
       if (onlyFeatured && !item.featured) {
@@ -55,7 +61,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
     });
 
     if (sortMode === 'alpha') {
-      return [...list].sort((a, b) => a.text.localeCompare(b.text, 'pt-BR'));
+      return [...list].sort((a, b) => a.text.localeCompare(b.text, locale));
     }
     if (sortMode === 'random') {
       const copy = [...list];
@@ -68,54 +74,53 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
       return copy;
     }
     return [...list].sort((a, b) => b.date.localeCompare(a.date));
-  }, [query, selectedCategory, onlyFeatured, sortMode, shuffleSeed]);
+  }, [quotes, query, selectedCategory, onlyFeatured, sortMode, shuffleSeed, locale]);
+
+  const hasFilters = Boolean(query || selectedCategory !== 'ALL' || onlyFeatured);
 
   return (
     <div className="page-stack">
-      <header className="page-hero animate-rise">
-        <span className="hero-kicker">
-          <Compass size={13} /> Acervo Completo
-        </span>
-        <h1>Explore todas as frases</h1>
+      <header className="page-head fade-in">
+        <span className="eyebrow">{t.eyebrow}</span>
+        <h1>{t.title}</h1>
         <p>
-          Pesquise por palavra-chave, autor ou categoria. Todo o acervo é carregado diretamente do
-          arquivo <code>content/frases.md</code> com zero latência.
+          {t.subtitlePrefix} <code>content/frases.md</code>.
         </p>
       </header>
 
-      <section className="filter-panel animate-rise" style={{ animationDelay: '70ms' }}>
-        <div className="search-row">
-          <div className="search-input-wrap">
-            <Search size={17} className="search-icon" />
+      <section className="toolbar fade-in">
+        <div className="toolbar-top">
+          <div className="search-box">
+            <Search size={16} className="search-icon" />
             <input
               type="text"
-              placeholder="Buscar por frase, autor, tema ou reflexão..."
+              placeholder={t.searchPlaceholder}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
             {query && (
               <button
                 type="button"
-                className="clear-search-btn"
+                className="icon-btn sm"
                 onClick={() => setQuery('')}
-                aria-label="Limpar busca"
+                aria-label={t.clearSearch}
               >
-                <X size={15} />
+                <X size={14} />
               </button>
             )}
           </div>
 
-          <div className="sort-controls">
+          <div className="toolbar-controls">
             <button
               type="button"
-              className={`chip-toggle ${onlyFeatured ? 'is-active' : ''}`}
+              className={`chip-btn ${onlyFeatured ? 'is-on' : ''}`}
               onClick={() => setOnlyFeatured((v) => !v)}
             >
-              <Sparkles size={14} /> Só destaques
+              {t.onlyFeatured}
             </button>
 
             <select
-              aria-label="Ordenação"
+              aria-label={t.sortAria}
               value={sortMode}
               onChange={(e) => {
                 const next = e.target.value as SortMode;
@@ -123,42 +128,39 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
                 if (next === 'random') setShuffleSeed((s) => s + 1);
               }}
             >
-              <option value="recent">Mais recentes</option>
-              <option value="alpha">Ordem alfabética</option>
-              <option value="random">Ordem aleatória</option>
+              <option value="recent">{t.sortRecent}</option>
+              <option value="alpha">{t.sortAlpha}</option>
+              <option value="random">{t.sortRandom}</option>
             </select>
 
             <button
               type="button"
-              className="btn btn-secondary btn-sm"
+              className="btn btn-line btn-sm"
               onClick={() => {
                 setSortMode('random');
                 setShuffleSeed((s) => s + 1);
               }}
-              title="Embaralhar acervo"
             >
-              <Shuffle size={14} /> Embaralhar
+              <Shuffle size={14} /> {t.shuffle}
             </button>
           </div>
         </div>
 
-        <div className="category-pills-row">
+        <div className="pills-row">
           <button
             type="button"
-            className={`filter-pill ${selectedCategory === 'Todas' ? 'is-active' : ''}`}
-            onClick={() => setSelectedCategory('Todas')}
+            className={`pill ${selectedCategory === 'ALL' ? 'is-on' : ''}`}
+            onClick={() => setSelectedCategory('ALL')}
           >
-            Todas <span>{ALL_QUOTES.length}</span>
+            {t.all} <span>{quotes.length}</span>
           </button>
-          {CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <button
-              key={cat.name}
+              key={cat.key}
               type="button"
-              className={`filter-pill ${selectedCategory === cat.name ? 'is-active' : ''}`}
-              style={{ '--pill-accent': cat.accent } as React.CSSProperties}
-              onClick={() => setSelectedCategory(cat.name)}
+              className={`pill ${selectedCategory === cat.key ? 'is-on' : ''}`}
+              onClick={() => setSelectedCategory(cat.key)}
             >
-              <span className="pill-dot" />
               {cat.name} <span>{cat.count}</span>
             </button>
           ))}
@@ -166,39 +168,36 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
       </section>
 
       <div className="results-bar">
-        <span>
-          Exibindo <strong>{filteredQuotes.length}</strong> de {ALL_QUOTES.length} frases
-        </span>
-        {(query || selectedCategory !== 'Todas' || onlyFeatured) && (
+        <span>{t.showingOf(filteredQuotes.length, quotes.length)}</span>
+        {hasFilters && (
           <button
             type="button"
-            className="text-link-btn"
+            className="link-btn"
             onClick={() => {
               setQuery('');
-              setSelectedCategory('Todas');
+              setSelectedCategory('ALL');
               setOnlyFeatured(false);
             }}
           >
-            Limpar filtros
+            {t.clearFilters}
           </button>
         )}
       </div>
 
       {filteredQuotes.length === 0 ? (
-        <div className="empty-state animate-rise">
-          <Search size={28} />
-          <h3>Nenhuma frase encontrada</h3>
-          <p>Tente outro termo de busca ou remova os filtros selecionados.</p>
+        <div className="empty-state fade-in">
+          <h3>{t.emptyTitle}</h3>
+          <p>{t.emptyDesc}</p>
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-solid"
             onClick={() => {
               setQuery('');
-              setSelectedCategory('Todas');
+              setSelectedCategory('ALL');
               setOnlyFeatured(false);
             }}
           >
-            Mostrar todas as frases
+            {t.showAll}
           </button>
         </div>
       ) : (
@@ -206,6 +205,7 @@ export const ExplorePage: React.FC<ExplorePageProps> = ({
           {filteredQuotes.map((q, idx) => (
             <QuoteCard
               key={q.id}
+              lang={lang}
               quote={q}
               index={idx}
               isFavorite={favorites.includes(q.id)}

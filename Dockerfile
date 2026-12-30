@@ -1,7 +1,7 @@
 # Stage 1: Build estático (Markdown -> SPA + RSS)
 FROM node:22-alpine AS builder
 WORKDIR /app
-ARG SITE_URL=https://dailyspark.opencaramelo.com
+ARG SITE_URL=https://brasa.opencaramelo.com
 ENV SITE_URL=${SITE_URL}
 COPY package.json package-lock.json* ./
 RUN npm ci || npm install

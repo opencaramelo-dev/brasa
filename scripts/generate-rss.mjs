@@ -4,7 +4,7 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const INPUT_MD = path.join(ROOT, 'content', 'frases.md');
 const OUTPUT_XML = path.join(ROOT, 'public', 'rss.xml');
-const SITE_URL = (process.env.SITE_URL || 'https://dailyspark.opencaramelo.com').replace(/\/+$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://brasa.opencaramelo.com').replace(/\/+$/, '');
 
 function escapeXml(str) {
   return String(str)
@@ -33,10 +33,11 @@ function parseMarkdownQuotes(markdown) {
       const text = (lines[0] || '').trim();
       if (!text) return null;
 
-      let author = 'DailySpark';
+      let author = 'Brasa';
       let category = 'Inspiração';
       let date = '2026-01-01';
       let featured = false;
+      let aiGenerated = false;
       let reflection = '';
 
       for (const line of lines.slice(1)) {
@@ -50,11 +51,12 @@ function parseMarkdownQuotes(markdown) {
         else if (key === 'categoria' || key === 'category') category = val;
         else if (key === 'data' || key === 'date') date = val;
         else if (key === 'destaque' || key === 'featured') featured = /^(sim|true|yes|1)$/i.test(val);
+        else if (key === 'ia' || key === 'ai') aiGenerated = /^(sim|true|yes|1)$/i.test(val);
         else if (key === 'reflexão' || key === 'reflexao' || key === 'reflection') reflection = val;
       }
 
       const id = `${index + 1}-${slugify(text)}`;
-      return { id, text, author, category, date, featured, reflection };
+      return { id, text, author, category, date, featured, aiGenerated, reflection };
     })
     .filter(Boolean);
 }
@@ -73,23 +75,23 @@ function buildRss(quotes) {
 
   const itemsXml = sorted
     .map((q) => {
-      const link = `${SITE_URL}/#explorar?q=${encodeURIComponent(q.id)}`;
+      const link = `${SITE_URL}/pt-br/explorar?q=${encodeURIComponent(q.id)}`;
       const title = `“${q.text}” — ${q.author}`;
       const descriptionParts = [
         `<p><strong>“${escapeXml(q.text)}”</strong></p>`,
-        `<p>— ${escapeXml(q.author)} <em>(${escapeXml(q.category)})</em></p>`,
+        `<p>— ${escapeXml(q.author)} <em>(${escapeXml(q.category)})</em>${q.aiGenerated ? ' · <span>[IA]</span>' : ''}</p>`,
       ];
       if (q.reflection) {
         descriptionParts.push(`<p><strong>Reflexão do dia:</strong> ${escapeXml(q.reflection)}</p>`);
       }
       descriptionParts.push(
-        `<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>`
+        `<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>`
       );
 
       return `    <item>
       <title>${escapeXml(title)}</title>
       <link>${escapeXml(link)}</link>
-      <guid isPermaLink="false">dailyspark-${escapeXml(q.id)}</guid>
+      <guid isPermaLink="false">brasa-${escapeXml(q.id)}</guid>
       <pubDate>${toRfc822(q.date)}</pubDate>
       <category>${escapeXml(q.category)}</category>
       <description><![CDATA[${descriptionParts.join('\n')}]]></description>
@@ -100,12 +102,12 @@ function buildRss(quotes) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>DailySpark — Frase Motivacional do Dia</title>
+    <title>Brasa — Frase do Dia</title>
     <link>${escapeXml(SITE_URL)}</link>
-    <description>Uma dose diária de clareza, disciplina e inspiração. Alimentado manualmente via Markdown e mantido pela OpenCaramelo.</description>
+    <description>Uma brasa diária de clareza e inspiração. Alimentado manualmente via Markdown e mantido pela OpenCaramelo.</description>
     <language>pt-BR</language>
-    <managingEditor>contato@opencaramelo.com (OpenCaramelo)</managingEditor>
-    <webMaster>contato@opencaramelo.com (OpenCaramelo)</webMaster>
+    <managingEditor>brasa@opencaramelo.dev (OpenCaramelo)</managingEditor>
+    <webMaster>brasa@opencaramelo.dev (OpenCaramelo)</webMaster>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${escapeXml(SITE_URL)}/rss.xml" rel="self" type="application/rss+xml" />
 ${itemsXml}
@@ -115,7 +117,7 @@ ${itemsXml}
 }
 
 if (!fs.existsSync(INPUT_MD)) {
-  console.error(`[daily-spark] Arquivo não encontrado: ${INPUT_MD}`);
+  console.error(`[brasa] Arquivo não encontrado: ${INPUT_MD}`);
   process.exit(1);
 }
 
@@ -125,4 +127,4 @@ const xml = buildRss(quotes);
 
 fs.mkdirSync(path.dirname(OUTPUT_XML), { recursive: true });
 fs.writeFileSync(OUTPUT_XML, xml, 'utf8');
-console.log(`[daily-spark] RSS gerado com sucesso (${quotes.length} frases) -> public/rss.xml`);
+console.log(`[brasa] RSS gerado com sucesso (${quotes.length} frases) -> public/rss.xml`);

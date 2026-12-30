@@ -1,229 +1,756 @@
-import React, { useMemo, useState } from 'react';
-import {
-  Check,
-  Copy,
-  HeartHandshake,
-  Mail,
-  Send,
-  Sparkles,
-} from 'lucide-react';
-import { CATEGORIES, CONTACT_EMAIL, getCategoryAccent } from '../data/quotes';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import type { Lang } from '../types/quote';
+import type { SubmitMode } from '../components/SubmitFabModal';
+import { CONTACT_EMAIL, getCategories } from '../data/quotes';
+import { formatDisplayDate } from '../utils/dates';
+import { UI } from '../i18n/translations';
 
 interface SubmitPageProps {
+  lang: Lang;
+  initialMode?: SubmitMode;
   onNotify: (msg: string) => void;
 }
 
-export const SubmitPage: React.FC<SubmitPageProps> = ({ onNotify }) => {
+type TranslationPref = 'authorize' | 'custom' | 'original';
+
+const SOCIAL_NETWORKS = [
+  'Instagram',
+  'X (Twitter)',
+  'Threads',
+  'Bluesky',
+  'LinkedIn',
+  'GitHub',
+  'TikTok',
+  'YouTube',
+] as const;
+
+function formatHandle(raw: string): string {
+  const clean = raw.trim();
+  if (!clean) return '';
+  return clean.startsWith('@') || clean.startsWith('http') ? clean : `@${clean}`;
+}
+
+export const SubmitPage: React.FC<SubmitPageProps> = ({
+  lang,
+  initialMode = 'known',
+  onNotify,
+}) => {
+  const t = UI[lang].submit;
+  const locale = UI[lang].locale;
+  const categories = useMemo(() => getCategories(lang), [lang]);
+
+  const [mode, setMode] = useState<SubmitMode>(initialMode);
   const [quoteText, setQuoteText] = useState('');
-  const [author, setAuthor] = useState('');
-  const [category, setCategory] = useState(CATEGORIES[0]?.name || 'Inspiração');
+  const [poemTitle, setPoemTitle] = useState('');
+  const [poemBody, setPoemBody] = useState('');
+  const [knownAuthor, setKnownAuthor] = useState('');
+  const [sourceWork, setSourceWork] = useState('');
+  const [ownAuthor, setOwnAuthor] = useState('');
+  const [anonymous, setAnonymous] = useState(false);
+  const [socialNetwork, setSocialNetwork] = useState('');
+  const [socialHandle, setSocialHandle] = useState('');
+  const [customDate, setCustomDate] = useState('');
+  const [categoryKey, setCategoryKey] = useState(categories[0]?.key || 'Disciplina');
   const [reflection, setReflection] = useState('');
+
+  const [transPref, setTransPref] = useState<TranslationPref>('authorize');
+  const [transEn, setTransEn] = useState('');
+  const [transEs, setTransEs] = useState('');
+
+  const [impTopicIdx, setImpTopicIdx] = useState(0);
+  const [impDesc, setImpDesc] = useState('');
+
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const previewText =
-    quoteText.trim() ||
-    'Escreva aqui uma frase que faz diferença nos seus dias para ver a prévia ao vivo.';
-  const previewAuthor = author.trim() || 'Seu nome ou autor';
-  const accent = getCategoryAccent(category);
+  useEffect(() => {
+    setMode(initialMode);
+  }, [initialMode]);
 
-  const emailSubject = 'Sugestão de frase — DailySpark';
+  const selectedCategoryLabel =
+    categories.find((c) => c.key === categoryKey)?.name || categoryKey;
+  const impTopic = t.impTopics[impTopicIdx] || t.impTopics[0];
+  const formattedDate = customDate ? formatDisplayDate(customDate, locale) : '';
+
+  const formattedHandle = !anonymous ? formatHandle(socialHandle) : '';
+  const socialCredit = useMemo(() => {
+    if (anonymous || (!socialNetwork && !formattedHandle)) return '';
+    const netLabel = socialNetwork === 'other' ? t.socialOther : socialNetwork;
+    if (netLabel && formattedHandle) return `${formattedHandle} (${netLabel})`;
+    return formattedHandle || netLabel;
+  }, [anonymous, socialNetwork, formattedHandle, t.socialOther]);
+
+  const previewText = quoteText.trim() || t.previewDefaultText;
+  const previewAuthor =
+    mode === 'known'
+      ? knownAuthor.trim() || t.previewDefaultKnownAuthor
+      : anonymous
+      ? t.anonymousAuthor
+      : ownAuthor.trim() || t.previewDefaultAuthor;
+
+  const emailSubject =
+    mode === 'improvement'
+      ? t.emailImpSubject
+      : mode === 'poem'
+      ? t.emailPoemSubject
+      : mode === 'known'
+      ? t.emailKnownSubject
+      : t.emailSubject;
+
+  const translationSummaryLines = useMemo(() => {
+    if (transPref === 'authorize') {
+      return [`- **Tradução:** ${t.transAuthorize}`];
+    }
+    if (transPref === 'original') {
+      return [`- **Tradução:** ${t.transOriginalOnly}`];
+    }
+    return [
+      `- **Tradução:** ${t.transCustom}`,
+      transEn.trim() ? `- **EN:** ${transEn.trim()}` : '',
+      transEs.trim() ? `- **ES:** ${transEs.trim()}` : '',
+    ].filter(Boolean);
+  }, [transPref, transEn, transEs, t]);
+
+  const socialLine = socialCredit ? `- **Rede social:** ${socialCredit}` : '';
 
   const emailBody = useMemo(() => {
-    const lines = [
-      'Olá equipe OpenCaramelo!',
+    const dateVal = customDate || new Date().toISOString().slice(0, 10);
+
+    if (mode === 'improvement') {
+      return [
+        t.emailGreeting,
+        '',
+        t.emailImpIntro,
+        '',
+        `- ${t.impTopicLabel}: ${impTopic}`,
+        `- ${t.impDescLabel}: ${impDesc.trim() || '[ ... ]'}`,
+        `- ${t.authorLabel}: ${anonymous ? t.anonymousAuthor : ownAuthor.trim() || t.anonymousAuthor}`,
+        socialLine,
+        '',
+        anonymous ? t.emailAnonNote : t.emailSignedNote,
+        '',
+        t.emailThanks,
+      ]
+        .filter((l, i, arr) => !(l === '' && arr[i - 1] === ''))
+        .join('\n');
+    }
+
+    if (mode === 'poem') {
+      return [
+        t.emailGreeting,
+        '',
+        t.emailPoemIntro,
+        '',
+        `# ${poemTitle.trim() || '[ Título do poema ]'}`,
+        `- **Autor:** ${anonymous ? t.anonymousAuthor : ownAuthor.trim() || t.anonymousAuthor}`,
+        socialLine,
+        `- **Categoria:** ${categoryKey}`,
+        `- **Data:** ${dateVal}`,
+        ...translationSummaryLines,
+        '',
+        poemBody.trim() || '[ Versos do poema ]',
+        '',
+        anonymous ? t.emailAnonNote : t.emailSignedNote,
+        '',
+        t.emailThanks,
+      ]
+        .filter((l, i, arr) => !(l === '' && arr[i - 1] === ''))
+        .join('\n');
+    }
+
+    if (mode === 'known') {
+      return [
+        t.emailGreeting,
+        '',
+        t.emailKnownIntro,
+        '',
+        `## ${quoteText.trim() || '[ ... ]'}`,
+        `- **Autor:** ${knownAuthor.trim() || '[ ... ]'}`,
+        sourceWork.trim() ? `- **Fonte:** ${sourceWork.trim()}` : '',
+        `- **Categoria:** ${categoryKey}`,
+        `- **Data:** ${dateVal}`,
+        reflection.trim() ? `- **Reflexão:** ${reflection.trim()}` : '',
+        ...translationSummaryLines,
+        '',
+        anonymous
+          ? `- **${t.suggestedByPrefix}:** ${t.anonymousAuthor}`
+          : ownAuthor.trim() || socialCredit
+          ? `- **${t.suggestedByPrefix}:** ${[ownAuthor.trim(), socialCredit]
+              .filter(Boolean)
+              .join(' · ')}`
+          : '',
+        anonymous ? t.emailAnonNote : socialCredit || ownAuthor.trim() ? t.emailSignedNote : '',
+        '',
+        t.emailThanks,
+      ]
+        .filter((l, i, arr) => !(l === '' && arr[i - 1] === ''))
+        .join('\n');
+    }
+
+    return [
+      t.emailGreeting,
       '',
-      'Gostaria de sugerir a seguinte frase para o DailySpark:',
+      t.emailIntro,
       '',
-      `## ${quoteText.trim() || '[Escreva sua frase aqui]'}`,
-      `- **Autor:** ${author.trim() || 'Anônimo'}`,
-      `- **Categoria:** ${category}`,
-      `- **Data:** ${new Date().toISOString().slice(0, 10)}`,
-      '- **Destaque:** não',
+      `## ${quoteText.trim() || '[ ... ]'}`,
+      `- **Autor:** ${anonymous ? t.anonymousAuthor : ownAuthor.trim() || t.anonymousAuthor}`,
+      socialLine,
+      `- **Categoria:** ${categoryKey}`,
+      `- **Data:** ${dateVal}`,
       reflection.trim() ? `- **Reflexão:** ${reflection.trim()}` : '',
+      ...translationSummaryLines,
       '',
-      'Obrigado!',
-    ].filter((l) => l !== '');
-    return lines.join('\n');
-  }, [quoteText, author, category, reflection]);
+      anonymous ? t.emailAnonNote : t.emailSignedNote,
+      '',
+      t.emailThanks,
+    ]
+      .filter((l, i, arr) => !(l === '' && arr[i - 1] === ''))
+      .join('\n');
+  }, [
+    mode,
+    quoteText,
+    poemTitle,
+    poemBody,
+    knownAuthor,
+    sourceWork,
+    ownAuthor,
+    anonymous,
+    socialCredit,
+    socialLine,
+    customDate,
+    categoryKey,
+    reflection,
+    translationSummaryLines,
+    impTopic,
+    impDesc,
+    t,
+  ]);
 
   const mailtoHref = useMemo(
     () =>
       `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
         emailSubject
       )}&body=${encodeURIComponent(emailBody)}`,
-    [emailBody]
+    [emailSubject, emailBody]
   );
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
       setCopiedEmail(true);
-      onNotify(`E-mail ${CONTACT_EMAIL} copiado!`);
+      onNotify(t.copiedEmailToast(CONTACT_EMAIL));
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
-      onNotify('Não foi possível copiar o e-mail.');
+      onNotify(UI[lang].toasts.copyFailed);
     }
   };
 
   const handleCopyTemplate = async () => {
     try {
       await navigator.clipboard.writeText(emailBody);
-      onNotify('Texto pronto copiado! Agora é só colar no seu e-mail.');
+      onNotify(t.copiedTemplateToast);
     } catch {
-      onNotify('Não foi possível copiar o texto.');
+      onNotify(UI[lang].toasts.copyFailed);
     }
   };
 
+  const renderSocialCreditBlock = () => {
+    if (anonymous) return null;
+    return (
+      <div className="form-row">
+        <label className="field">
+          <span>{t.socialNetworkLabel}</span>
+          <select
+            value={socialNetwork}
+            onChange={(e) => setSocialNetwork(e.target.value)}
+          >
+            <option value="">{t.socialNone}</option>
+            {SOCIAL_NETWORKS.map((net) => (
+              <option key={net} value={net}>
+                {net}
+              </option>
+            ))}
+            <option value="other">{t.socialOther}</option>
+          </select>
+        </label>
+
+        <label className="field">
+          <span>{t.socialHandleLabel}</span>
+          <input
+            type="text"
+            maxLength={60}
+            placeholder={t.socialHandlePlaceholder}
+            value={socialHandle}
+            onChange={(e) => setSocialHandle(e.target.value)}
+          />
+        </label>
+      </div>
+    );
+  };
+
+  const renderTranslationBlock = () => (
+    <div className="field">
+      <span>{t.translationLabel}</span>
+      <div className="radio-stack">
+        <label className="checkbox-field compact">
+          <input
+            type="radio"
+            name="transPref"
+            checked={transPref === 'authorize'}
+            onChange={() => setTransPref('authorize')}
+          />
+          <span>{t.transAuthorize}</span>
+        </label>
+        <label className="checkbox-field compact">
+          <input
+            type="radio"
+            name="transPref"
+            checked={transPref === 'custom'}
+            onChange={() => setTransPref('custom')}
+          />
+          <span>{t.transCustom}</span>
+        </label>
+        <label className="checkbox-field compact">
+          <input
+            type="radio"
+            name="transPref"
+            checked={transPref === 'original'}
+            onChange={() => setTransPref('original')}
+          />
+          <span>{t.transOriginalOnly}</span>
+        </label>
+      </div>
+
+      {transPref === 'custom' && (
+        <div className="form-stack" style={{ marginTop: 8 }}>
+          <label className="field">
+            <span>{t.transEnLabel}</span>
+            <textarea
+              rows={mode === 'poem' ? 4 : 2}
+              placeholder={t.transEnPlaceholder}
+              value={transEn}
+              onChange={(e) => setTransEn(e.target.value)}
+            />
+          </label>
+          <label className="field">
+            <span>{t.transEsLabel}</span>
+            <textarea
+              rows={mode === 'poem' ? 4 : 2}
+              placeholder={t.transEsPlaceholder}
+              value={transEs}
+              onChange={(e) => setTransEs(e.target.value)}
+            />
+          </label>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <div className="page-stack">
-      <header className="page-hero animate-rise">
-        <span className="hero-kicker">
-          <Mail size={13} /> Curadoria por E-mail
-        </span>
-        <h1>Envie sua frase para o DailySpark</h1>
+      <header className="page-head fade-in">
+        <span className="eyebrow">{t.eyebrow}</span>
+        <h1>{t.title}</h1>
         <p>
-          Para manter o projeto ultraleve e livre de spam, recebemos novas sugestões diretamente por
-          e-mail em <strong>{CONTACT_EMAIL}</strong>. Depois da curadoria, ela entra no arquivo{' '}
-          <code>content/frases.md</code> e no feed RSS.
+          {t.subtitlePrefix} <strong>{CONTACT_EMAIL}</strong>. {t.subtitleSuffix}
         </p>
       </header>
 
-      {/* Direct Email Highlight Banner */}
-      <section className="email-banner animate-rise" style={{ animationDelay: '60ms' }}>
-        <div className="email-banner-left">
-          <div className="feature-icon rose">
-            <Mail size={22} />
-          </div>
-          <div>
-            <span className="email-banner-label">Canal oficial de envio</span>
-            <strong className="email-address">{CONTACT_EMAIL}</strong>
-          </div>
+      <section className="callout-bar fade-in">
+        <div>
+          <span className="eyebrow">{t.channelLabel}</span>
+          <strong className="callout-main">{CONTACT_EMAIL}</strong>
         </div>
-        <div className="btn-inline-group">
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={handleCopyEmail}
-          >
+        <div className="inline-actions">
+          <button type="button" className="btn btn-line" onClick={handleCopyEmail}>
             {copiedEmail ? <Check size={15} /> : <Copy size={15} />}
-            {copiedEmail ? 'E-mail copiado' : 'Copiar E-mail'}
+            {copiedEmail ? t.copied : t.copyEmail}
           </button>
-          <a href={mailtoHref} className="btn btn-primary">
-            <Send size={15} /> Abrir no App de E-mail
+          <a href={mailtoHref} className="btn btn-solid">
+            {t.openApp} <ArrowUpRight size={15} />
           </a>
         </div>
       </section>
 
-      <section className="two-col-layout">
-        {/* Composer */}
-        <div className="glass-panel animate-rise" style={{ animationDelay: '110ms' }}>
+      <section className="two-col fade-in">
+        <div className="panel">
           <div className="panel-head">
-            <div className="feature-icon amber">
-              <Sparkles size={20} />
-            </div>
-            <div>
-              <h2>Monte sua mensagem (opcional)</h2>
-              <p>Preencha abaixo para gerar o e-mail já formatado em Markdown.</p>
-            </div>
+            <span className="eyebrow">{t.optEyebrow}</span>
+            <h2>{t.composeTitle}</h2>
+            <p>{t.composeDesc}</p>
           </div>
 
-          <div className="form-stack">
-            <label className="field-group">
-              <span>Sua frase</span>
-              <textarea
-                rows={3}
-                maxLength={360}
-                placeholder="Ex.: A constância silenciosa constrói o que a pressa nunca alcança."
-                value={quoteText}
-                onChange={(e) => setQuoteText(e.target.value)}
-              />
-            </label>
+          <div className="segmented cols-4">
+            <button
+              type="button"
+              className={mode === 'known' ? 'is-active' : ''}
+              onClick={() => setMode('known')}
+            >
+              {t.modeKnown}
+            </button>
+            <button
+              type="button"
+              className={mode === 'own' ? 'is-active' : ''}
+              onClick={() => setMode('own')}
+            >
+              {t.modeOwn}
+            </button>
+            <button
+              type="button"
+              className={mode === 'poem' ? 'is-active' : ''}
+              onClick={() => setMode('poem')}
+            >
+              {t.modePoem}
+            </button>
+            <button
+              type="button"
+              className={mode === 'improvement' ? 'is-active' : ''}
+              onClick={() => setMode('improvement')}
+            >
+              {t.modeImprovement}
+            </button>
+          </div>
 
-            <div className="form-row-2">
-              <label className="field-group">
-                <span>Autor ou seu nome</span>
-                <input
-                  type="text"
-                  maxLength={60}
-                  placeholder="Ex.: Seu nome ou autor original"
-                  value={author}
-                  onChange={(e) => setAuthor(e.target.value)}
+          {mode === 'improvement' ? (
+            <div className="form-stack">
+              <label className="field">
+                <span>{t.impTopicLabel}</span>
+                <select
+                  value={impTopicIdx}
+                  onChange={(e) => setImpTopicIdx(Number(e.target.value))}
+                >
+                  {t.impTopics.map((topic, idx) => (
+                    <option key={topic} value={idx}>
+                      {topic}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <label className="field">
+                <span>{t.impDescLabel}</span>
+                <textarea
+                  rows={4}
+                  maxLength={600}
+                  placeholder={t.impDescPlaceholder}
+                  value={impDesc}
+                  onChange={(e) => setImpDesc(e.target.value)}
                 />
               </label>
 
-              <label className="field-group">
-                <span>Categoria sugerida</span>
-                <select value={category} onChange={(e) => setCategory(e.target.value)}>
-                  {CATEGORIES.map((c) => (
-                    <option key={c.name} value={c.name}>
+              <label className="checkbox-field">
+                <input
+                  type="checkbox"
+                  checked={anonymous}
+                  onChange={(e) => setAnonymous(e.target.checked)}
+                />
+                <span>{t.anonSuggestionToggle}</span>
+              </label>
+
+              {!anonymous && (
+                <>
+                  <label className="field">
+                    <span>{t.impNameLabel}</span>
+                    <input
+                      type="text"
+                      maxLength={80}
+                      placeholder={t.impNamePlaceholder}
+                      value={ownAuthor}
+                      onChange={(e) => setOwnAuthor(e.target.value)}
+                    />
+                  </label>
+                  {renderSocialCreditBlock()}
+                </>
+              )}
+
+              <div className="inline-actions">
+                <a href={mailtoHref} className="btn btn-solid">
+                  {t.sendTo(CONTACT_EMAIL)} <ArrowUpRight size={15} />
+                </a>
+                <button type="button" className="btn btn-line" onClick={handleCopyTemplate}>
+                  <Copy size={15} /> {t.copyTemplate}
+                </button>
+              </div>
+            </div>
+          ) : mode === 'poem' ? (
+            <div className="form-stack">
+              <label className="field">
+                <span>{t.poemTitleLabel}</span>
+                <input
+                  type="text"
+                  maxLength={80}
+                  placeholder={t.poemTitlePlaceholder}
+                  value={poemTitle}
+                  onChange={(e) => setPoemTitle(e.target.value)}
+                />
+              </label>
+
+              <label className="field">
+                <span>{t.poemBodyLabel}</span>
+                <textarea
+                  rows={6}
+                  maxLength={2400}
+                  placeholder={t.poemBodyPlaceholder}
+                  value={poemBody}
+                  onChange={(e) => setPoemBody(e.target.value)}
+                />
+              </label>
+
+              <label className="checkbox-field">
+                <input
+                  type="checkbox"
+                  checked={anonymous}
+                  onChange={(e) => setAnonymous(e.target.checked)}
+                />
+                <span>{t.anonToggle}</span>
+              </label>
+
+              <div className="form-row">
+                <label className="field">
+                  <span>{t.authorLabel}</span>
+                  <input
+                    type="text"
+                    maxLength={80}
+                    disabled={anonymous}
+                    placeholder={anonymous ? t.anonymousAuthor : t.authorPlaceholder}
+                    value={anonymous ? '' : ownAuthor}
+                    onChange={(e) => setOwnAuthor(e.target.value)}
+                  />
+                </label>
+
+                <label className="field">
+                  <span>{t.dateLabel}</span>
+                  <input
+                    type="date"
+                    value={customDate}
+                    onChange={(e) => setCustomDate(e.target.value)}
+                    title={t.dateHint}
+                  />
+                </label>
+              </div>
+
+              {renderSocialCreditBlock()}
+
+              <label className="field">
+                <span>{t.categoryLabel}</span>
+                <select value={categoryKey} onChange={(e) => setCategoryKey(e.target.value)}>
+                  {categories.map((c) => (
+                    <option key={c.key} value={c.key}>
                       {c.name}
                     </option>
                   ))}
                 </select>
               </label>
-            </div>
 
-            <label className="field-group">
-              <span>Pergunta de reflexão (opcional)</span>
-              <input
-                type="text"
-                maxLength={180}
-                placeholder="Ex.: Qual pequeno gesto você pode fazer hoje?"
-                value={reflection}
-                onChange={(e) => setReflection(e.target.value)}
-              />
-            </label>
+              {renderTranslationBlock()}
 
-            <div className="btn-inline-group">
-              <a href={mailtoHref} className="btn btn-primary">
-                <Send size={15} /> Enviar para {CONTACT_EMAIL}
-              </a>
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={handleCopyTemplate}
-              >
-                <Copy size={15} /> Copiar Texto Pronto
-              </button>
+              <div className="inline-actions">
+                <a href={mailtoHref} className="btn btn-solid">
+                  {t.sendTo(CONTACT_EMAIL)} <ArrowUpRight size={15} />
+                </a>
+                <button type="button" className="btn btn-line" onClick={handleCopyTemplate}>
+                  <Copy size={15} /> {t.copyTemplate}
+                </button>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="form-stack">
+              <label className="field">
+                <span>{t.quoteLabel}</span>
+                <textarea
+                  rows={3}
+                  maxLength={360}
+                  placeholder={t.quotePlaceholder}
+                  value={quoteText}
+                  onChange={(e) => setQuoteText(e.target.value)}
+                />
+              </label>
+
+              <div className="form-row">
+                {mode === 'known' ? (
+                  <label className="field">
+                    <span>{t.knownAuthorLabel}</span>
+                    <input
+                      type="text"
+                      maxLength={80}
+                      placeholder={t.knownAuthorPlaceholder}
+                      value={knownAuthor}
+                      onChange={(e) => setKnownAuthor(e.target.value)}
+                    />
+                  </label>
+                ) : (
+                  <label className="field">
+                    <span>{t.authorLabel}</span>
+                    <input
+                      type="text"
+                      maxLength={80}
+                      disabled={anonymous}
+                      placeholder={anonymous ? t.anonymousAuthor : t.authorPlaceholder}
+                      value={anonymous ? '' : ownAuthor}
+                      onChange={(e) => setOwnAuthor(e.target.value)}
+                    />
+                  </label>
+                )}
+
+                <label className="field">
+                  <span>{t.dateLabel}</span>
+                  <input
+                    type="date"
+                    value={customDate}
+                    onChange={(e) => setCustomDate(e.target.value)}
+                    title={t.dateHint}
+                  />
+                </label>
+              </div>
+
+              <label className="checkbox-field">
+                <input
+                  type="checkbox"
+                  checked={anonymous}
+                  onChange={(e) => setAnonymous(e.target.checked)}
+                />
+                <span>{mode === 'known' ? t.anonSuggestionToggle : t.anonToggle}</span>
+              </label>
+
+              {mode === 'known' && !anonymous && (
+                <label className="field">
+                  <span>{t.suggestedByLabel}</span>
+                  <input
+                    type="text"
+                    maxLength={80}
+                    placeholder={t.suggestedByPlaceholder}
+                    value={ownAuthor}
+                    onChange={(e) => setOwnAuthor(e.target.value)}
+                  />
+                </label>
+              )}
+
+              {renderSocialCreditBlock()}
+
+              <div className="form-row">
+                <label className="field">
+                  <span>{t.categoryLabel}</span>
+                  <select value={categoryKey} onChange={(e) => setCategoryKey(e.target.value)}>
+                    {categories.map((c) => (
+                      <option key={c.key} value={c.key}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                {mode === 'known' ? (
+                  <label className="field">
+                    <span>{t.sourceLabel}</span>
+                    <input
+                      type="text"
+                      maxLength={120}
+                      placeholder={t.sourcePlaceholder}
+                      value={sourceWork}
+                      onChange={(e) => setSourceWork(e.target.value)}
+                    />
+                  </label>
+                ) : (
+                  <label className="field">
+                    <span>{t.reflectionLabel}</span>
+                    <input
+                      type="text"
+                      maxLength={180}
+                      placeholder={t.reflectionPlaceholder}
+                      value={reflection}
+                      onChange={(e) => setReflection(e.target.value)}
+                    />
+                  </label>
+                )}
+              </div>
+
+              {mode === 'known' && (
+                <label className="field">
+                  <span>{t.reflectionLabel}</span>
+                  <input
+                    type="text"
+                    maxLength={180}
+                    placeholder={t.reflectionPlaceholder}
+                    value={reflection}
+                    onChange={(e) => setReflection(e.target.value)}
+                  />
+                </label>
+              )}
+
+              {renderTranslationBlock()}
+
+              <div className="inline-actions">
+                <a href={mailtoHref} className="btn btn-solid">
+                  {t.sendTo(CONTACT_EMAIL)} <ArrowUpRight size={15} />
+                </a>
+                <button type="button" className="btn btn-line" onClick={handleCopyTemplate}>
+                  <Copy size={15} /> {t.copyTemplate}
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Live Preview + Guidelines */}
-        <div className="stack-col animate-rise" style={{ animationDelay: '160ms' }}>
-          <div
-            className="live-preview-card"
-            style={{ '--card-accent': accent } as React.CSSProperties}
-          >
-            <span className="preview-badge">Prévia ao vivo no site</span>
-            <span
-              className="cat-chip"
-              style={{ '--chip-accent': accent } as React.CSSProperties}
-            >
-              <span className="cat-dot" />
-              {category}
-            </span>
-            <blockquote>“{previewText}”</blockquote>
-            <p className="live-preview-author">— {previewAuthor}</p>
-            {reflection.trim() && (
-              <p className="live-preview-reflection">
-                <strong>Reflexão:</strong> {reflection.trim()}
+        <div className="stack-col">
+          {mode === 'improvement' ? (
+            <div className="panel preview-card">
+              <span className="eyebrow">
+                {t.previewImpEyebrow} · {impTopic}
+              </span>
+              <p className="preview-imp-body">{impDesc.trim() || t.previewDefaultImp}</p>
+              <p className="quote-card-author">
+                — {anonymous ? t.anonymousAuthor : ownAuthor.trim() || t.anonymousAuthor}
+                {socialCredit ? ` · ${socialCredit}` : ''}
               </p>
-            )}
-          </div>
-
-          <div className="glass-panel">
-            <div className="panel-head compact">
-              <HeartHandshake size={18} className="stat-icon amber" />
-              <h3>Boas práticas de curadoria</h3>
             </div>
-            <ul className="guidelines-list">
-              <li>Frases curtas, autênticas e com impacto positivo real.</li>
-              <li>Sempre credite o autor original quando souber quem escreveu.</li>
-              <li>Textos autorais da comunidade são super bem-vindos!</li>
-              <li>
-                Após revisão, adicionamos diretamente no <code>content/frases.md</code>.
-              </li>
+          ) : mode === 'poem' ? (
+            <div className="panel preview-card">
+              <span className="eyebrow">
+                {t.previewEyebrow(selectedCategoryLabel)}
+                {formattedDate ? ` · ${formattedDate}` : ''}
+              </span>
+              <h3 className="preview-poem-title">
+                {poemTitle.trim() || t.poemTitlePlaceholder}
+              </h3>
+              <p className="poem-stanza">
+                {poemBody.trim() || t.poemBodyPlaceholder}
+              </p>
+              <p className="quote-card-author">
+                — {previewAuthor}
+                {socialCredit ? ` · ${socialCredit}` : ''}
+              </p>
+            </div>
+          ) : (
+            <div className="panel preview-card">
+              <span className="eyebrow">
+                {t.previewEyebrow(selectedCategoryLabel)}
+                {formattedDate ? ` · ${formattedDate}` : ''}
+              </span>
+              <blockquote className="preview-quote">“{previewText}”</blockquote>
+              <p className="quote-card-author">
+                — {previewAuthor}
+                {mode === 'known' && sourceWork.trim() ? ` (${sourceWork.trim()})` : ''}
+                {mode === 'own' && socialCredit ? ` · ${socialCredit}` : ''}
+              </p>
+              {mode === 'known' && !anonymous && (ownAuthor.trim() || socialCredit) && (
+                <p className="quote-card-date">
+                  {t.suggestedByPrefix}:{' '}
+                  {[ownAuthor.trim(), socialCredit].filter(Boolean).join(' · ')}
+                </p>
+              )}
+              {reflection.trim() && <p className="quote-card-reflection">{reflection.trim()}</p>}
+            </div>
+          )}
+
+          <div className="panel">
+            <div className="panel-head">
+              <span className="eyebrow">{t.curationEyebrow}</span>
+              <h3>{t.curationTitle}</h3>
+            </div>
+            <ul className="bullet-list">
+              {t.guidelines.map((g) => (
+                <li key={g}>{g}</li>
+              ))}
             </ul>
           </div>
         </div>

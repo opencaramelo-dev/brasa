@@ -1,11 +1,11 @@
 services:
-  daily-spark:
+  brasa:
     build:
       context: .
       dockerfile: Dockerfile
       args:
-        SITE_URL: "${SITE_URL:-https://dailyspark.opencaramelo.com}"
-    container_name: daily-spark
+        SITE_URL: "${SITE_URL:-https://brasa.opencaramelo.com}"
+    container_name: brasa
     ports:
       - "${PORT:-18472}:8080"
     restart: unless-stopped

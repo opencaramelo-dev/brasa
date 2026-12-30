@@ -11,12 +11,12 @@ function rssGeneratorPlugin(): Plugin {
     try {
       execFileSync(process.execPath, [scriptPath], { stdio: 'inherit' });
     } catch (err) {
-      console.error('[daily-spark] Falha ao gerar rss.xml:', err);
+      console.error('[brasa] Falha ao gerar rss.xml:', err);
     }
   };
 
   return {
-    name: 'dailyspark-rss-generator',
+    name: 'brasa-rss-generator',
     configureServer(server) {
       regenerate();
       server.watcher.add(quotesPath);

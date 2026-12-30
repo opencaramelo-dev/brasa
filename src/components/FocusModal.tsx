@@ -1,16 +1,13 @@
 import React, { useEffect } from 'react';
-import {
-  Bookmark,
-  Copy,
-  Download,
-  Shuffle,
-  Sparkles,
-  X,
-} from 'lucide-react';
-import type { Quote } from '../types/quote';
-import { getCategoryAccent } from '../data/quotes';
+import { Bookmark, Copy, Download, Shuffle, X } from 'lucide-react';
+import type { Lang, Quote } from '../types/quote';
+import { UI } from '../i18n/translations';
+import { formatDisplayDate } from '../utils/dates';
+import { AiBadge } from './AiBadge';
+import { AuthorSocialLink } from './AuthorSocialLink';
 
 interface FocusModalProps {
+  lang: Lang;
   quote: Quote | null;
   isFavorite: boolean;
   onClose: () => void;
@@ -21,6 +18,7 @@ interface FocusModalProps {
 }
 
 export const FocusModal: React.FC<FocusModalProps> = ({
+  lang,
   quote,
   isFavorite,
   onClose,
@@ -29,6 +27,8 @@ export const FocusModal: React.FC<FocusModalProps> = ({
   onDownload,
   onToggleFavorite,
 }) => {
+  const t = UI[lang].focus;
+
   useEffect(() => {
     if (!quote) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -39,82 +39,76 @@ export const FocusModal: React.FC<FocusModalProps> = ({
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
   }, [quote, onClose, onShuffle]);
 
   if (!quote) return null;
-  const accent = getCategoryAccent(quote.category);
 
   return (
-    <div
-      className="focus-backdrop"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Modo Reflexão"
-      onClick={onClose}
-    >
-      <div
-        className="focus-modal"
-        style={{ '--focus-accent': accent } as React.CSSProperties}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="focus-breathing-halo" aria-hidden="true" />
-
-        <div className="focus-top">
-          <span className="focus-label">
-            <Sparkles size={14} /> Modo Reflexão
-          </span>
-          <button
-            type="button"
-            className="icon-btn"
-            onClick={onClose}
-            aria-label="Fechar modo reflexão"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        <div className="focus-body" key={quote.id}>
-          <span className="cat-chip" style={{ '--chip-accent': accent } as React.CSSProperties}>
-            <span className="cat-dot" />
-            {quote.category}
-          </span>
-
-          <blockquote className="focus-quote">“{quote.text}”</blockquote>
-          <p className="focus-author">— {quote.author}</p>
-
-          {quote.reflection && (
-            <div className="focus-reflection">
-              <span>Pergunta para hoje</span>
-              <p>{quote.reflection}</p>
-            </div>
-          )}
-        </div>
-
-        <div className="focus-actions">
-          <button
-            type="button"
-            className={`btn btn-secondary ${isFavorite ? 'is-favorited' : ''}`}
-            onClick={() => onToggleFavorite(quote.id)}
-          >
-            <Bookmark size={15} fill={isFavorite ? 'currentColor' : 'none'} />
-            {isFavorite ? 'Salva' : 'Salvar'}
-          </button>
-          <button type="button" className="btn btn-secondary" onClick={() => onCopy(quote)}>
-            <Copy size={15} /> Copiar
-          </button>
-          <button type="button" className="btn btn-secondary" onClick={() => onDownload(quote)}>
-            <Download size={15} /> Baixar Card
-          </button>
-          <button type="button" className="btn btn-primary" onClick={onShuffle}>
-            <Shuffle size={15} /> Próxima Frase
-          </button>
-        </div>
-
-        <p className="focus-hint">
-          Dica: pressione <kbd>Espaço</kbd> ou <kbd>→</kbd> para sortear • <kbd>Esc</kbd> para sair
-        </p>
+    <div className="focus" role="dialog" aria-modal="true" aria-label={t.aria}>
+      <div className="focus-top">
+        <span className="eyebrow">{t.eyebrow}</span>
+        <button type="button" className="icon-btn" onClick={onClose} aria-label={t.close}>
+          <X size={18} />
+        </button>
       </div>
+
+      <div className="focus-body fade-in" key={quote.id}>
+        <div className="meta-row">
+          <span className="meta-line">{quote.category}</span>
+          {quote.aiGenerated && <AiBadge lang={lang} />}
+        </div>
+        <blockquote className="focus-quote">{quote.text}</blockquote>
+        <p className="focus-author">
+          — {quote.author}
+          {quote.date && (
+            <>
+              <span className="sep">·</span>
+              {formatDisplayDate(quote.date, UI[lang].locale)}
+            </>
+          )}
+          {quote.authorSocial && (
+            <>
+              <span className="sep">·</span>
+              <AuthorSocialLink social={quote.authorSocial} />
+            </>
+          )}
+        </p>
+        {quote.reflection && (
+          <div className="focus-reflection">
+            <span className="eyebrow">{t.question}</span>
+            <p>{quote.reflection}</p>
+          </div>
+        )}
+      </div>
+
+      <div className="focus-actions">
+        <button
+          type="button"
+          className={`btn btn-line ${isFavorite ? 'is-on' : ''}`}
+          onClick={() => onToggleFavorite(quote.id)}
+        >
+          <Bookmark size={15} fill={isFavorite ? 'currentColor' : 'none'} />
+          {isFavorite ? t.saved : t.save}
+        </button>
+        <button type="button" className="btn btn-line" onClick={() => onCopy(quote)}>
+          <Copy size={15} /> {t.copy}
+        </button>
+        <button type="button" className="btn btn-line" onClick={() => onDownload(quote)}>
+          <Download size={15} /> {t.card}
+        </button>
+        <button type="button" className="btn btn-solid" onClick={onShuffle}>
+          <Shuffle size={15} /> {t.next}
+        </button>
+      </div>
+
+      <p className="focus-hint">
+        <kbd>{t.hintSpace}</kbd> / <kbd>→</kbd> {t.hintSort} · <kbd>Esc</kbd> {t.hintExit}
+      </p>
     </div>
   );
 };

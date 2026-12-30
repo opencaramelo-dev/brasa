@@ -1,343 +1,1091 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>DailySpark — Frase Motivacional do Dia</title>
-    <link>https://dailyspark.opencaramelo.com</link>
-    <description>Uma dose diária de clareza, disciplina e inspiração. Alimentado manualmente via Markdown e mantido pela OpenCaramelo.</description>
+    <title>Brasa — Frase do Dia</title>
+    <link>https://brasa.opencaramelo.com</link>
+    <description>Uma brasa diária de clareza e inspiração. Alimentado manualmente via Markdown e mantido pela OpenCaramelo.</description>
     <language>pt-BR</language>
-    <managingEditor>contato@opencaramelo.com (OpenCaramelo)</managingEditor>
-    <webMaster>contato@opencaramelo.com (OpenCaramelo)</webMaster>
-    <lastBuildDate>Tue, 29 Dec 2026 22:49:39 GMT</lastBuildDate>
-    <atom:link href="https://dailyspark.opencaramelo.com/rss.xml" rel="self" type="application/rss+xml" />
+    <managingEditor>brasa@opencaramelo.dev (OpenCaramelo)</managingEditor>
+    <webMaster>brasa@opencaramelo.dev (OpenCaramelo)</webMaster>
+    <lastBuildDate>Wed, 30 Dec 2026 01:25:41 GMT</lastBuildDate>
+    <atom:link href="https://brasa.opencaramelo.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>“Seja a mudança que você deseja ver no mundo.” — Mahatma Gandhi</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=90-seja-a-mudanca-que-voce-deseja-ver-no-mundo</link>
+      <guid isPermaLink="false">brasa-90-seja-a-mudanca-que-voce-deseja-ver-no-mundo</guid>
+      <pubDate>Sun, 25 Oct 2026 11:00:00 GMT</pubDate>
+      <category>Ação</category>
+      <description><![CDATA[<p><strong>“Seja a mudança que você deseja ver no mundo.”</strong></p>
+<p>— Mahatma Gandhi <em>(Ação)</em></p>
+<p><strong>Reflexão do dia:</strong> Que atitude você espera dos outros e pode praticar primeiro ainda hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Vá com confiança na direção dos seus sonhos. Viva a vida que você imaginou.” — Henry David Thoreau</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=89-va-com-confianca-na-direcao-dos-seus-sonhos-viva</link>
+      <guid isPermaLink="false">brasa-89-va-com-confianca-na-direcao-dos-seus-sonhos-viva</guid>
+      <pubDate>Thu, 22 Oct 2026 11:00:00 GMT</pubDate>
+      <category>Ação</category>
+      <description><![CDATA[<p><strong>“Vá com confiança na direção dos seus sonhos. Viva a vida que você imaginou.”</strong></p>
+<p>— Henry David Thoreau <em>(Ação)</em></p>
+<p><strong>Reflexão do dia:</strong> Que escolha simples hoje aproxima sua rotina da vida que você realmente deseja?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“O que está atrás de nós e o que está diante de nós são pequenas coisas comparadas ao que está dentro de nós.” — Ralph Waldo Emerson</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=88-o-que-esta-atras-de-nos-e-o-que-esta-diante-de-n</link>
+      <guid isPermaLink="false">brasa-88-o-que-esta-atras-de-nos-e-o-que-esta-diante-de-n</guid>
+      <pubDate>Mon, 19 Oct 2026 11:00:00 GMT</pubDate>
+      <category>Coragem</category>
+      <description><![CDATA[<p><strong>“O que está atrás de nós e o que está diante de nós são pequenas coisas comparadas ao que está dentro de nós.”</strong></p>
+<p>— Ralph Waldo Emerson <em>(Coragem)</em></p>
+<p><strong>Reflexão do dia:</strong> Que qualidade interior sua já provou ser maior do que qualquer obstáculo?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A fé é o pássaro que sente a luz e canta quando a aurora ainda está escura.” — Rabindranath Tagore</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=87-a-fe-e-o-passaro-que-sente-a-luz-e-canta-quando-</link>
+      <guid isPermaLink="false">brasa-87-a-fe-e-o-passaro-que-sente-a-luz-e-canta-quando-</guid>
+      <pubDate>Fri, 16 Oct 2026 11:00:00 GMT</pubDate>
+      <category>Fé</category>
+      <description><![CDATA[<p><strong>“A fé é o pássaro que sente a luz e canta quando a aurora ainda está escura.”</strong></p>
+<p>— Rabindranath Tagore <em>(Fé)</em></p>
+<p><strong>Reflexão do dia:</strong> Como manter a esperança viva mesmo antes de ver os resultados aparecerem?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Nada na vida deve ser temido, apenas compreendido. Agora é a hora de compreender mais, para temer menos.” — Marie Curie</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=86-nada-na-vida-deve-ser-temido-apenas-compreendido</link>
+      <guid isPermaLink="false">brasa-86-nada-na-vida-deve-ser-temido-apenas-compreendido</guid>
+      <pubDate>Tue, 13 Oct 2026 11:00:00 GMT</pubDate>
+      <category>Clareza</category>
+      <description><![CDATA[<p><strong>“Nada na vida deve ser temido, apenas compreendido. Agora é a hora de compreender mais, para temer menos.”</strong></p>
+<p>— Marie Curie <em>(Clareza)</em></p>
+<p><strong>Reflexão do dia:</strong> Que assunto hoje gera receio simplesmente porque você ainda não o estudou de perto?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“O trabalho é o amor tornado visível.” — Khalil Gibran</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=85-o-trabalho-e-o-amor-tornado-visivel</link>
+      <guid isPermaLink="false">brasa-85-o-trabalho-e-o-amor-tornado-visivel</guid>
+      <pubDate>Sat, 10 Oct 2026 11:00:00 GMT</pubDate>
+      <category>Disciplina</category>
+      <description><![CDATA[<p><strong>“O trabalho é o amor tornado visível.”</strong></p>
+<p>— Khalil Gibran <em>(Disciplina)</em></p>
+<p><strong>Reflexão do dia:</strong> O que no seu trabalho hoje pode carregar mais dedicação e propósito?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A ferida é o lugar por onde a luz entra em você.” — Rumi</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=84-a-ferida-e-o-lugar-por-onde-a-luz-entra-em-voce</link>
+      <guid isPermaLink="false">brasa-84-a-ferida-e-o-lugar-por-onde-a-luz-entra-em-voce</guid>
+      <pubDate>Wed, 07 Oct 2026 11:00:00 GMT</pubDate>
+      <category>Superação</category>
+      <description><![CDATA[<p><strong>“A ferida é o lugar por onde a luz entra em você.”</strong></p>
+<p>— Rumi <em>(Superação)</em></p>
+<p><strong>Reflexão do dia:</strong> Que experiência dolorosa do passado ampliou sua sensibilidade e compreensão?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Sempre parece impossível até que seja feito.” — Nelson Mandela</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=83-sempre-parece-impossivel-ate-que-seja-feito</link>
+      <guid isPermaLink="false">brasa-83-sempre-parece-impossivel-ate-que-seja-feito</guid>
+      <pubDate>Sun, 04 Oct 2026 11:00:00 GMT</pubDate>
+      <category>Ação</category>
+      <description><![CDATA[<p><strong>“Sempre parece impossível até que seja feito.”</strong></p>
+<p>— Nelson Mandela <em>(Ação)</em></p>
+<p><strong>Reflexão do dia:</strong> Que meta hoje parece distante apenas porque ainda falta dar o primeiro passo real?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Tente ser um arco-íris na nuvem de alguém.” — Maya Angelou</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=82-tente-ser-um-arco-iris-na-nuvem-de-alguem</link>
+      <guid isPermaLink="false">brasa-82-tente-ser-um-arco-iris-na-nuvem-de-alguem</guid>
+      <pubDate>Thu, 01 Oct 2026 11:00:00 GMT</pubDate>
+      <category>Inspiração</category>
+      <description><![CDATA[<p><strong>“Tente ser um arco-íris na nuvem de alguém.”</strong></p>
+<p>— Maya Angelou <em>(Inspiração)</em></p>
+<p><strong>Reflexão do dia:</strong> Que pequeno gesto seu pode aliviar o dia de alguém hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A alegria não vem das coisas que possuímos, mas da beleza que conseguimos enxergar.” — Rubem Alves</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=81-a-alegria-nao-vem-das-coisas-que-possuimos-mas-d</link>
+      <guid isPermaLink="false">brasa-81-a-alegria-nao-vem-das-coisas-que-possuimos-mas-d</guid>
+      <pubDate>Mon, 28 Sep 2026 11:00:00 GMT</pubDate>
+      <category>Gratidão</category>
+      <description><![CDATA[<p><strong>“A alegria não vem das coisas que possuímos, mas da beleza que conseguimos enxergar.”</strong></p>
+<p>— Rubem Alves <em>(Gratidão)</em></p>
+<p><strong>Reflexão do dia:</strong> Que detalhe bonito do cotidiano quase passou despercebido hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Ser feliz sem motivo é a mais autêntica forma de felicidade.” — Carlos Drummond de Andrade</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=80-ser-feliz-sem-motivo-e-a-mais-autentica-forma-de</link>
+      <guid isPermaLink="false">brasa-80-ser-feliz-sem-motivo-e-a-mais-autentica-forma-de</guid>
+      <pubDate>Fri, 25 Sep 2026 11:00:00 GMT</pubDate>
+      <category>Gratidão</category>
+      <description><![CDATA[<p><strong>“Ser feliz sem motivo é a mais autêntica forma de felicidade.”</strong></p>
+<p>— Carlos Drummond de Andrade <em>(Gratidão)</em></p>
+<p><strong>Reflexão do dia:</strong> Você se permite sentir alegria hoje mesmo antes de tudo estar resolvido?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“É preciso ter esperança, mas ter esperança do verbo esperançar — que é levantar, ir atrás, construir e não desistir.” — Paulo Freire</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=79-e-preciso-ter-esperanca-mas-ter-esperanca-do-ver</link>
+      <guid isPermaLink="false">brasa-79-e-preciso-ter-esperanca-mas-ter-esperanca-do-ver</guid>
+      <pubDate>Tue, 22 Sep 2026 11:00:00 GMT</pubDate>
+      <category>Fé</category>
+      <description><![CDATA[<p><strong>“É preciso ter esperança, mas ter esperança do verbo esperançar — que é levantar, ir atrás, construir e não desistir.”</strong></p>
+<p>— Paulo Freire <em>(Fé)</em></p>
+<p><strong>Reflexão do dia:</strong> Como você pode transformar esperança em movimento concreto hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“O segredo não é correr atrás das borboletas; é cuidar do jardim para que elas venham até você.” — Mario Quintana</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=78-o-segredo-nao-e-correr-atras-das-borboletas-e-cu</link>
+      <guid isPermaLink="false">brasa-78-o-segredo-nao-e-correr-atras-das-borboletas-e-cu</guid>
+      <pubDate>Sat, 19 Sep 2026 11:00:00 GMT</pubDate>
+      <category>Sabedoria</category>
+      <description><![CDATA[<p><strong>“O segredo não é correr atrás das borboletas; é cuidar do jardim para que elas venham até você.”</strong></p>
+<p>— Mario Quintana <em>(Sabedoria)</em></p>
+<p><strong>Reflexão do dia:</strong> Que parte do seu próprio jardim você pode cultivar melhor hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Tudo vale a pena se a alma não é pequena.” — Fernando Pessoa</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=77-tudo-vale-a-pena-se-a-alma-nao-e-pequena</link>
+      <guid isPermaLink="false">brasa-77-tudo-vale-a-pena-se-a-alma-nao-e-pequena</guid>
+      <pubDate>Wed, 16 Sep 2026 11:00:00 GMT</pubDate>
+      <category>Coragem</category>
+      <description><![CDATA[<p><strong>“Tudo vale a pena se a alma não é pequena.”</strong></p>
+<p>— Fernando Pessoa <em>(Coragem)</em></p>
+<p><strong>Reflexão do dia:</strong> Que sonho grande merece que você amplie o horizonte em vez de encolher o passo?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Cada qual sabe amar a seu modo; o modo, pouco importa; o essencial é que saiba amar.” — Machado de Assis</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=76-cada-qual-sabe-amar-a-seu-modo-o-modo-pouco-impo</link>
+      <guid isPermaLink="false">brasa-76-cada-qual-sabe-amar-a-seu-modo-o-modo-pouco-impo</guid>
+      <pubDate>Sun, 13 Sep 2026 11:00:00 GMT</pubDate>
+      <category>Inspiração</category>
+      <description><![CDATA[<p><strong>“Cada qual sabe amar a seu modo; o modo, pouco importa; o essencial é que saiba amar.”</strong></p>
+<p>— Machado de Assis <em>(Inspiração)</em></p>
+<p><strong>Reflexão do dia:</strong> De que forma simples e verdadeira você pode demonstrar cuidado hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Renda-se, como eu me rendi. Mergulhe no que você não conhece como eu mergulhei.” — Clarice Lispector</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=75-renda-se-como-eu-me-rendi-mergulhe-no-que-voce-n</link>
+      <guid isPermaLink="false">brasa-75-renda-se-como-eu-me-rendi-mergulhe-no-que-voce-n</guid>
+      <pubDate>Thu, 10 Sep 2026 11:00:00 GMT</pubDate>
+      <category>Recomeço</category>
+      <description><![CDATA[<p><strong>“Renda-se, como eu me rendi. Mergulhe no que você não conhece como eu mergulhei.”</strong></p>
+<p>— Clarice Lispector <em>(Recomeço)</em></p>
+<p><strong>Reflexão do dia:</strong> Que território novo desperta curiosidade em você apesar da incerteza?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“O correr da vida embrulha tudo. A vida é assim: esquenta e esfria, aperta e daí afrouxa, sossega e depois desinquieta. O que ela quer da gente é coragem.” — Guimarães Rosa</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=74-o-correr-da-vida-embrulha-tudo-a-vida-e-assim-es</link>
+      <guid isPermaLink="false">brasa-74-o-correr-da-vida-embrulha-tudo-a-vida-e-assim-es</guid>
+      <pubDate>Mon, 07 Sep 2026 11:00:00 GMT</pubDate>
+      <category>Coragem</category>
+      <description><![CDATA[<p><strong>“O correr da vida embrulha tudo. A vida é assim: esquenta e esfria, aperta e daí afrouxa, sossega e depois desinquieta. O que ela quer da gente é coragem.”</strong></p>
+<p>— Guimarães Rosa <em>(Coragem)</em></p>
+<p><strong>Reflexão do dia:</strong> Onde a vida está pedindo um pouco mais de coragem e menos medo de atravessar?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Feliz aquele que transfere o que sabe e aprende o que ensina.” — Cora Coralina</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=73-feliz-aquele-que-transfere-o-que-sabe-e-aprende-</link>
+      <guid isPermaLink="false">brasa-73-feliz-aquele-que-transfere-o-que-sabe-e-aprende-</guid>
+      <pubDate>Fri, 04 Sep 2026 11:00:00 GMT</pubDate>
+      <category>Sabedoria</category>
+      <description><![CDATA[<p><strong>“Feliz aquele que transfere o que sabe e aprende o que ensina.”</strong></p>
+<p>— Cora Coralina <em>(Sabedoria)</em></p>
+<p><strong>Reflexão do dia:</strong> O que você pode compartilhar hoje — e o que pode aprender com quem está ao seu lado?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A gratidão não é apenas a maior das virtudes, mas a mãe de todas as outras.” — Cícero</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=72-a-gratidao-nao-e-apenas-a-maior-das-virtudes-mas</link>
+      <guid isPermaLink="false">brasa-72-a-gratidao-nao-e-apenas-a-maior-das-virtudes-mas</guid>
+      <pubDate>Tue, 01 Sep 2026 11:00:00 GMT</pubDate>
+      <category>Gratidão</category>
+      <description><![CDATA[<p><strong>“A gratidão não é apenas a maior das virtudes, mas a mãe de todas as outras.”</strong></p>
+<p>— Cícero <em>(Gratidão)</em></p>
+<p><strong>Reflexão do dia:</strong> Como a gratidão muda a forma como você trata as pessoas ao seu redor?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“O começo, antes de se tornar um evento histórico, é a capacidade suprema do ser humano.” — Hannah Arendt</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=71-o-comeco-antes-de-se-tornar-um-evento-historico-</link>
+      <guid isPermaLink="false">brasa-71-o-comeco-antes-de-se-tornar-um-evento-historico-</guid>
+      <pubDate>Sat, 29 Aug 2026 11:00:00 GMT</pubDate>
+      <category>Recomeço</category>
+      <description><![CDATA[<p><strong>“O começo, antes de se tornar um evento histórico, é a capacidade suprema do ser humano.”</strong></p>
+<p>— Hannah Arendt <em>(Recomeço)</em></p>
+<p><strong>Reflexão do dia:</strong> Que novo começo está esperando apenas a sua iniciativa para nascer?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A atenção é a forma mais rara e mais pura de generosidade.” — Simone Weil</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=70-a-atencao-e-a-forma-mais-rara-e-mais-pura-de-gen</link>
+      <guid isPermaLink="false">brasa-70-a-atencao-e-a-forma-mais-rara-e-mais-pura-de-gen</guid>
+      <pubDate>Wed, 26 Aug 2026 11:00:00 GMT</pubDate>
+      <category>Foco</category>
+      <description><![CDATA[<p><strong>“A atenção é a forma mais rara e mais pura de generosidade.”</strong></p>
+<p>— Simone Weil <em>(Foco)</em></p>
+<p><strong>Reflexão do dia:</strong> Quem merece hoje a sua presença inteira, sem distrações?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A compaixão é a base de toda moralidade.” — Arthur Schopenhauer</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=69-a-compaixao-e-a-base-de-toda-moralidade</link>
+      <guid isPermaLink="false">brasa-69-a-compaixao-e-a-base-de-toda-moralidade</guid>
+      <pubDate>Sun, 23 Aug 2026 11:00:00 GMT</pubDate>
+      <category>Inspiração</category>
+      <description><![CDATA[<p><strong>“A compaixão é a base de toda moralidade.”</strong></p>
+<p>— Arthur Schopenhauer <em>(Inspiração)</em></p>
+<p><strong>Reflexão do dia:</strong> A quem você pode oferecer escuta e compaixão sem julgamento hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Não estrague o que você tem desejando o que não tem; lembre-se de que o que tem hoje já esteve entre as coisas que um dia desejou.” — Epicuro</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=68-nao-estrague-o-que-voce-tem-desejando-o-que-nao-</link>
+      <guid isPermaLink="false">brasa-68-nao-estrague-o-que-voce-tem-desejando-o-que-nao-</guid>
+      <pubDate>Thu, 20 Aug 2026 11:00:00 GMT</pubDate>
+      <category>Gratidão</category>
+      <description><![CDATA[<p><strong>“Não estrague o que você tem desejando o que não tem; lembre-se de que o que tem hoje já esteve entre as coisas que um dia desejou.”</strong></p>
+<p>— Epicuro <em>(Gratidão)</em></p>
+<p><strong>Reflexão do dia:</strong> Qual conquista presente era exatamente o sonho pelo qual você torcia anos atrás?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Quem tem um porquê para viver suporta quase qualquer como.” — Friedrich Nietzsche</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=67-quem-tem-um-porque-para-viver-suporta-quase-qual</link>
+      <guid isPermaLink="false">brasa-67-quem-tem-um-porque-para-viver-suporta-quase-qual</guid>
+      <pubDate>Mon, 17 Aug 2026 11:00:00 GMT</pubDate>
+      <category>Coragem</category>
+      <description><![CDATA[<p><strong>“Quem tem um porquê para viver suporta quase qualquer como.”</strong></p>
+<p>— Friedrich Nietzsche <em>(Coragem)</em></p>
+<p><strong>Reflexão do dia:</strong> Qual propósito dá sentido ao esforço que você está fazendo nesta fase?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Age de tal modo que a tua ação possa valer como princípio universal.” — Immanuel Kant</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=66-age-de-tal-modo-que-a-tua-acao-possa-valer-como-</link>
+      <guid isPermaLink="false">brasa-66-age-de-tal-modo-que-a-tua-acao-possa-valer-como-</guid>
+      <pubDate>Fri, 14 Aug 2026 11:00:00 GMT</pubDate>
+      <category>Disciplina</category>
+      <description><![CDATA[<p><strong>“Age de tal modo que a tua ação possa valer como princípio universal.”</strong></p>
+<p>— Immanuel Kant <em>(Disciplina)</em></p>
+<p><strong>Reflexão do dia:</strong> Se todas as pessoas agissem hoje como você planeja agir, o mundo ficaria melhor?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“O coração tem razões que a própria razão desconhece.” — Blaise Pascal</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=65-o-coracao-tem-razoes-que-a-propria-razao-desconh</link>
+      <guid isPermaLink="false">brasa-65-o-coracao-tem-razoes-que-a-propria-razao-desconh</guid>
+      <pubDate>Tue, 11 Aug 2026 11:00:00 GMT</pubDate>
+      <category>Sabedoria</category>
+      <description><![CDATA[<p><strong>“O coração tem razões que a própria razão desconhece.”</strong></p>
+<p>— Blaise Pascal <em>(Sabedoria)</em></p>
+<p><strong>Reflexão do dia:</strong> Que intuição silenciosa merece ser ouvida com mais atenção hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Não basta ter uma boa mente; o principal é aplicá-la bem.” — René Descartes</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=64-nao-basta-ter-uma-boa-mente-o-principal-e-aplica</link>
+      <guid isPermaLink="false">brasa-64-nao-basta-ter-uma-boa-mente-o-principal-e-aplica</guid>
+      <pubDate>Sat, 08 Aug 2026 11:00:00 GMT</pubDate>
+      <category>Foco</category>
+      <description><![CDATA[<p><strong>“Não basta ter uma boa mente; o principal é aplicá-la bem.”</strong></p>
+<p>— René Descartes <em>(Foco)</em></p>
+<p><strong>Reflexão do dia:</strong> Onde sua inteligência e seu tempo gerariam o maior impacto positivo hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A maior coisa do mundo é saber pertencer a si mesmo.” — Michel de Montaigne</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=63-a-maior-coisa-do-mundo-e-saber-pertencer-a-si-me</link>
+      <guid isPermaLink="false">brasa-63-a-maior-coisa-do-mundo-e-saber-pertencer-a-si-me</guid>
+      <pubDate>Wed, 05 Aug 2026 11:00:00 GMT</pubDate>
+      <category>Clareza</category>
+      <description><![CDATA[<p><strong>“A maior coisa do mundo é saber pertencer a si mesmo.”</strong></p>
+<p>— Michel de Montaigne <em>(Clareza)</em></p>
+<p><strong>Reflexão do dia:</strong> Em que momento do dia você consegue estar inteiro consigo mesmo, sem pressa?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“No meio do inverno, descobri que havia em mim um verão invencível.” — Albert Camus</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=62-no-meio-do-inverno-descobri-que-havia-em-mim-um-</link>
+      <guid isPermaLink="false">brasa-62-no-meio-do-inverno-descobri-que-havia-em-mim-um-</guid>
+      <pubDate>Sun, 02 Aug 2026 11:00:00 GMT</pubDate>
+      <category>Superação</category>
+      <description><![CDATA[<p><strong>“No meio do inverno, descobri que havia em mim um verão invencível.”</strong></p>
+<p>— Albert Camus <em>(Superação)</em></p>
+<p><strong>Reflexão do dia:</strong> Qual fonte interior de calor e esperança permanece acesa em você mesmo nos dias frios?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A vida só pode ser compreendida olhando-se para trás, mas só pode ser vivida olhando-se para frente.” — Søren Kierkegaard</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=61-a-vida-so-pode-ser-compreendida-olhando-se-para-</link>
+      <guid isPermaLink="false">brasa-61-a-vida-so-pode-ser-compreendida-olhando-se-para-</guid>
+      <pubDate>Thu, 30 Jul 2026 11:00:00 GMT</pubDate>
+      <category>Recomeço</category>
+      <description><![CDATA[<p><strong>“A vida só pode ser compreendida olhando-se para trás, mas só pode ser vivida olhando-se para frente.”</strong></p>
+<p>— Søren Kierkegaard <em>(Recomeço)</em></p>
+<p><strong>Reflexão do dia:</strong> Que lição do passado você leva consigo sem deixar que ela prenda o seu futuro?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A paz não é a ausência de guerra; é uma virtude, um estado de espírito, uma disposição para a benevolência, a confiança e a justiça.” — Baruch Spinoza</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=60-a-paz-nao-e-a-ausencia-de-guerra-e-uma-virtude-u</link>
+      <guid isPermaLink="false">brasa-60-a-paz-nao-e-a-ausencia-de-guerra-e-uma-virtude-u</guid>
+      <pubDate>Mon, 27 Jul 2026 11:00:00 GMT</pubDate>
+      <category>Sabedoria</category>
+      <description><![CDATA[<p><strong>“A paz não é a ausência de guerra; é uma virtude, um estado de espírito, uma disposição para a benevolência, a confiança e a justiça.”</strong></p>
+<p>— Baruch Spinoza <em>(Sabedoria)</em></p>
+<p><strong>Reflexão do dia:</strong> Como você pode construir paz ativa no ambiente em que vive hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Não são os fatos que perturbam as pessoas, mas a interpretação que fazem deles.” — Epicteto</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=59-nao-sao-os-fatos-que-perturbam-as-pessoas-mas-a-</link>
+      <guid isPermaLink="false">brasa-59-nao-sao-os-fatos-que-perturbam-as-pessoas-mas-a-</guid>
+      <pubDate>Fri, 24 Jul 2026 11:00:00 GMT</pubDate>
+      <category>Sabedoria</category>
+      <description><![CDATA[<p><strong>“Não são os fatos que perturbam as pessoas, mas a interpretação que fazem deles.”</strong></p>
+<p>— Epicteto <em>(Sabedoria)</em></p>
+<p><strong>Reflexão do dia:</strong> Existe uma forma mais justa e serena de enxergar o que aconteceu recentemente?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Você tem poder sobre a sua mente — não sobre eventos externos. Perceba isso e encontrará força.” — Marco Aurélio</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=58-voce-tem-poder-sobre-a-sua-mente-nao-sobre-event</link>
+      <guid isPermaLink="false">brasa-58-voce-tem-poder-sobre-a-sua-mente-nao-sobre-event</guid>
+      <pubDate>Tue, 21 Jul 2026 11:00:00 GMT</pubDate>
+      <category>Superação</category>
+      <description><![CDATA[<p><strong>“Você tem poder sobre a sua mente — não sobre eventos externos. Perceba isso e encontrará força.”</strong></p>
+<p>— Marco Aurélio <em>(Superação)</em></p>
+<p><strong>Reflexão do dia:</strong> Como você pode responder com serenidade a algo que não pôde controlar hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Sofremos mais na imaginação do que na realidade.” — Sêneca</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=57-sofremos-mais-na-imaginacao-do-que-na-realidade</link>
+      <guid isPermaLink="false">brasa-57-sofremos-mais-na-imaginacao-do-que-na-realidade</guid>
+      <pubDate>Sat, 18 Jul 2026 11:00:00 GMT</pubDate>
+      <category>Clareza</category>
+      <description><![CDATA[<p><strong>“Sofremos mais na imaginação do que na realidade.”</strong></p>
+<p>— Sêneca <em>(Clareza)</em></p>
+<p><strong>Reflexão do dia:</strong> Quantos dos seus medos de hoje são fatos reais e quantos são apenas cenários imaginados?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Nada é permanente, exceto a mudança.” — Heráclito</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=56-nada-e-permanente-exceto-a-mudanca</link>
+      <guid isPermaLink="false">brasa-56-nada-e-permanente-exceto-a-mudanca</guid>
+      <pubDate>Wed, 15 Jul 2026 11:00:00 GMT</pubDate>
+      <category>Recomeço</category>
+      <description><![CDATA[<p><strong>“Nada é permanente, exceto a mudança.”</strong></p>
+<p>— Heráclito <em>(Recomeço)</em></p>
+<p><strong>Reflexão do dia:</strong> Qual transformação em andamento na sua vida merece acolhimento em vez de resistência?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Não importa o quão devagar você vá, desde que não pare.” — Confúcio</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=55-nao-importa-o-quao-devagar-voce-va-desde-que-nao</link>
+      <guid isPermaLink="false">brasa-55-nao-importa-o-quao-devagar-voce-va-desde-que-nao</guid>
+      <pubDate>Sun, 12 Jul 2026 11:00:00 GMT</pubDate>
+      <category>Disciplina</category>
+      <description><![CDATA[<p><strong>“Não importa o quão devagar você vá, desde que não pare.”</strong></p>
+<p>— Confúcio <em>(Disciplina)</em></p>
+<p><strong>Reflexão do dia:</strong> Onde você precisa trocar a culpa pelo ritmo pela alegria da continuidade?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Uma jornada de mil quilômetros começa com um único passo.” — Lao-Tsé</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=54-uma-jornada-de-mil-quilometros-comeca-com-um-uni</link>
+      <guid isPermaLink="false">brasa-54-uma-jornada-de-mil-quilometros-comeca-com-um-uni</guid>
+      <pubDate>Thu, 09 Jul 2026 11:00:00 GMT</pubDate>
+      <category>Ação</category>
+      <description><![CDATA[<p><strong>“Uma jornada de mil quilômetros começa com um único passo.”</strong></p>
+<p>— Lao-Tsé <em>(Ação)</em></p>
+<p><strong>Reflexão do dia:</strong> Qual é o menor passo possível que coloca seu objetivo em movimento ainda hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A coragem é saber o que não temer.” — Platão</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=53-a-coragem-e-saber-o-que-nao-temer</link>
+      <guid isPermaLink="false">brasa-53-a-coragem-e-saber-o-que-nao-temer</guid>
+      <pubDate>Mon, 06 Jul 2026 11:00:00 GMT</pubDate>
+      <category>Coragem</category>
+      <description><![CDATA[<p><strong>“A coragem é saber o que não temer.”</strong></p>
+<p>— Platão <em>(Coragem)</em></p>
+<p><strong>Reflexão do dia:</strong> Qual medo atual perde força quando você olha para ele de frente?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Uma vida não examinada não merece ser vivida.” — Sócrates</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=52-uma-vida-nao-examinada-nao-merece-ser-vivida</link>
+      <guid isPermaLink="false">brasa-52-uma-vida-nao-examinada-nao-merece-ser-vivida</guid>
+      <pubDate>Fri, 03 Jul 2026 11:00:00 GMT</pubDate>
+      <category>Clareza</category>
+      <description><![CDATA[<p><strong>“Uma vida não examinada não merece ser vivida.”</strong></p>
+<p>— Sócrates <em>(Clareza)</em></p>
+<p><strong>Reflexão do dia:</strong> Há quanto tempo você não para para perguntar se sua rotina reflete seus valores?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A educação tem raízes amargas, mas os seus frutos são doces.” — Aristóteles</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=51-a-educacao-tem-raizes-amargas-mas-os-seus-frutos</link>
+      <guid isPermaLink="false">brasa-51-a-educacao-tem-raizes-amargas-mas-os-seus-frutos</guid>
+      <pubDate>Tue, 30 Jun 2026 11:00:00 GMT</pubDate>
+      <category>Disciplina</category>
+      <description><![CDATA[<p><strong>“A educação tem raízes amargas, mas os seus frutos são doces.”</strong></p>
+<p>— Aristóteles <em>(Disciplina)</em></p>
+<p><strong>Reflexão do dia:</strong> Qual aprendizado difícil de hoje vai se transformar em liberdade amanhã?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Lâmpada para os meus pés é a tua palavra e luz para o meu caminho.” — Bíblia — Salmos 119:105</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=50-lampada-para-os-meus-pes-e-a-tua-palavra-e-luz-p</link>
+      <guid isPermaLink="false">brasa-50-lampada-para-os-meus-pes-e-a-tua-palavra-e-luz-p</guid>
+      <pubDate>Sat, 27 Jun 2026 11:00:00 GMT</pubDate>
+      <category>Foco</category>
+      <description><![CDATA[<p><strong>“Lâmpada para os meus pés é a tua palavra e luz para o meu caminho.”</strong></p>
+<p>— Bíblia — Salmos 119:105 <em>(Foco)</em></p>
+<p><strong>Reflexão do dia:</strong> Você precisa enxergar toda a estrada ou apenas a luz suficiente para o próximo passo?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Assim como o ferro afia o ferro, o ser humano afia o seu semelhante.” — Bíblia — Provérbios 27:17</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=49-assim-como-o-ferro-afia-o-ferro-o-ser-humano-afi</link>
+      <guid isPermaLink="false">brasa-49-assim-como-o-ferro-afia-o-ferro-o-ser-humano-afi</guid>
+      <pubDate>Wed, 24 Jun 2026 11:00:00 GMT</pubDate>
+      <category>Inspiração</category>
+      <description><![CDATA[<p><strong>“Assim como o ferro afia o ferro, o ser humano afia o seu semelhante.”</strong></p>
+<p>— Bíblia — Provérbios 27:17 <em>(Inspiração)</em></p>
+<p><strong>Reflexão do dia:</strong> Com quem você pode conversar hoje para crescer junto e trocar boas ideias?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Em tudo dai graças.” — Bíblia — 1 Tessalonicenses 5:18</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=48-em-tudo-dai-gracas</link>
+      <guid isPermaLink="false">brasa-48-em-tudo-dai-gracas</guid>
+      <pubDate>Sun, 21 Jun 2026 11:00:00 GMT</pubDate>
+      <category>Gratidão</category>
+      <description><![CDATA[<p><strong>“Em tudo dai graças.”</strong></p>
+<p>— Bíblia — 1 Tessalonicenses 5:18 <em>(Gratidão)</em></p>
+<p><strong>Reflexão do dia:</strong> Mesmo nos dias imperfeitos, o que ainda merece o seu agradecimento hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Se algum de vocês tem falta de sabedoria, peça-a a Deus, que a todos dá livremente, de boa vontade.” — Bíblia — Tiago 1:5</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=47-se-algum-de-voces-tem-falta-de-sabedoria-peca-a-</link>
+      <guid isPermaLink="false">brasa-47-se-algum-de-voces-tem-falta-de-sabedoria-peca-a-</guid>
+      <pubDate>Thu, 18 Jun 2026 11:00:00 GMT</pubDate>
+      <category>Sabedoria</category>
+      <description><![CDATA[<p><strong>“Se algum de vocês tem falta de sabedoria, peça-a a Deus, que a todos dá livremente, de boa vontade.”</strong></p>
+<p>— Bíblia — Tiago 1:5 <em>(Sabedoria)</em></p>
+<p><strong>Reflexão do dia:</strong> Para qual decisão importante você precisa de discernimento antes de agir?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.” — Bíblia — Salmos 37:5</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=46-entrega-o-teu-caminho-ao-senhor-confia-nele-e-el</link>
+      <guid isPermaLink="false">brasa-46-entrega-o-teu-caminho-ao-senhor-confia-nele-e-el</guid>
+      <pubDate>Mon, 15 Jun 2026 11:00:00 GMT</pubDate>
+      <category>Fé</category>
+      <description><![CDATA[<p><strong>“Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.”</strong></p>
+<p>— Bíblia — Salmos 37:5 <em>(Fé)</em></p>
+<p><strong>Reflexão do dia:</strong> Que controle excessivo você pode soltar hoje com mais confiança?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Os que esperam no Senhor renovarão as suas forças; subirão com asas como águias.” — Bíblia — Isaías 40:31</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=45-os-que-esperam-no-senhor-renovarao-as-suas-forca</link>
+      <guid isPermaLink="false">brasa-45-os-que-esperam-no-senhor-renovarao-as-suas-forca</guid>
+      <pubDate>Fri, 12 Jun 2026 11:00:00 GMT</pubDate>
+      <category>Superação</category>
+      <description><![CDATA[<p><strong>“Os que esperam no Senhor renovarão as suas forças; subirão com asas como águias.”</strong></p>
+<p>— Bíblia — Isaías 40:31 <em>(Superação)</em></p>
+<p><strong>Reflexão do dia:</strong> Que descanso ou oração pode renovar suas forças antes do próximo ciclo?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Tudo tem o seu tempo determinado, e há tempo para todo propósito debaixo do céu.” — Bíblia — Eclesiastes 3:1</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=44-tudo-tem-o-seu-tempo-determinado-e-ha-tempo-para</link>
+      <guid isPermaLink="false">brasa-44-tudo-tem-o-seu-tempo-determinado-e-ha-tempo-para</guid>
+      <pubDate>Tue, 09 Jun 2026 11:00:00 GMT</pubDate>
+      <category>Sabedoria</category>
+      <description><![CDATA[<p><strong>“Tudo tem o seu tempo determinado, e há tempo para todo propósito debaixo do céu.”</strong></p>
+<p>— Bíblia — Eclesiastes 3:1 <em>(Sabedoria)</em></p>
+<p><strong>Reflexão do dia:</strong> Esta fase da sua vida pede mais ação acelerada ou mais paciência para amadurecer?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A resposta branda desvia o furor, mas a palavra dura suscita a ira.” — Bíblia — Provérbios 15:1</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=43-a-resposta-branda-desvia-o-furor-mas-a-palavra-d</link>
+      <guid isPermaLink="false">brasa-43-a-resposta-branda-desvia-o-furor-mas-a-palavra-d</guid>
+      <pubDate>Sat, 06 Jun 2026 11:00:00 GMT</pubDate>
+      <category>Sabedoria</category>
+      <description><![CDATA[<p><strong>“A resposta branda desvia o furor, mas a palavra dura suscita a ira.”</strong></p>
+<p>— Bíblia — Provérbios 15:1 <em>(Sabedoria)</em></p>
+<p><strong>Reflexão do dia:</strong> Em que conversa recente a serenidade teria aberto mais espaço que a pressa?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.” — Bíblia — Salmos 46:1</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=42-deus-e-o-nosso-refugio-e-fortaleza-socorro-bem-p</link>
+      <guid isPermaLink="false">brasa-42-deus-e-o-nosso-refugio-e-fortaleza-socorro-bem-p</guid>
+      <pubDate>Wed, 03 Jun 2026 11:00:00 GMT</pubDate>
+      <category>Superação</category>
+      <description><![CDATA[<p><strong>“Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.”</strong></p>
+<p>— Bíblia — Salmos 46:1 <em>(Superação)</em></p>
+<p><strong>Reflexão do dia:</strong> Quando o dia aperta, onde você busca silêncio e abrigo para se recompor?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Não vos inquieteis pelo dia de amanhã, pois o amanhã trará os seus cuidados; basta a cada dia o seu próprio mal.” — Bíblia — Mateus 6:34</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=41-nao-vos-inquieteis-pelo-dia-de-amanha-pois-o-ama</link>
+      <guid isPermaLink="false">brasa-41-nao-vos-inquieteis-pelo-dia-de-amanha-pois-o-ama</guid>
+      <pubDate>Sun, 31 May 2026 11:00:00 GMT</pubDate>
+      <category>Clareza</category>
+      <description><![CDATA[<p><strong>“Não vos inquieteis pelo dia de amanhã, pois o amanhã trará os seus cuidados; basta a cada dia o seu próprio mal.”</strong></p>
+<p>— Bíblia — Mateus 6:34 <em>(Clareza)</em></p>
+<p><strong>Reflexão do dia:</strong> O que depende exclusivamente de você apenas nas próximas 24 horas?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Sabemos que todas as coisas cooperam para o bem daqueles que amam a Deus.” — Bíblia — Romanos 8:28</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=40-sabemos-que-todas-as-coisas-cooperam-para-o-bem-</link>
+      <guid isPermaLink="false">brasa-40-sabemos-que-todas-as-coisas-cooperam-para-o-bem-</guid>
+      <pubDate>Thu, 28 May 2026 11:00:00 GMT</pubDate>
+      <category>Fé</category>
+      <description><![CDATA[<p><strong>“Sabemos que todas as coisas cooperam para o bem daqueles que amam a Deus.”</strong></p>
+<p>— Bíblia — Romanos 8:28 <em>(Fé)</em></p>
+<p><strong>Reflexão do dia:</strong> Olhando para trás, que dificuldade passada acabou abrindo uma porta inesperada?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.” — Bíblia — Provérbios 16:3</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=39-consagre-ao-senhor-tudo-o-que-voce-faz-e-os-seus</link>
+      <guid isPermaLink="false">brasa-39-consagre-ao-senhor-tudo-o-que-voce-faz-e-os-seus</guid>
+      <pubDate>Mon, 25 May 2026 11:00:00 GMT</pubDate>
+      <category>Ação</category>
+      <description><![CDATA[<p><strong>“Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.”</strong></p>
+<p>— Bíblia — Provérbios 16:3 <em>(Ação)</em></p>
+<p><strong>Reflexão do dia:</strong> Seu trabalho de hoje serve a um propósito maior do que apenas cumprir tarefas?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Este é o dia que o Senhor fez; regozijemo-nos e alegremo-nos nele.” — Bíblia — Salmos 118:24</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=38-este-e-o-dia-que-o-senhor-fez-regozijemo-nos-e-a</link>
+      <guid isPermaLink="false">brasa-38-este-e-o-dia-que-o-senhor-fez-regozijemo-nos-e-a</guid>
+      <pubDate>Fri, 22 May 2026 11:00:00 GMT</pubDate>
+      <category>Gratidão</category>
+      <description><![CDATA[<p><strong>“Este é o dia que o Senhor fez; regozijemo-nos e alegremo-nos nele.”</strong></p>
+<p>— Bíblia — Salmos 118:24 <em>(Gratidão)</em></p>
+<p><strong>Reflexão do dia:</strong> Qual motivo simples de alegria já está presente no seu dia de hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Façam tudo com amor.” — Bíblia — 1 Coríntios 16:14</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=37-facam-tudo-com-amor</link>
+      <guid isPermaLink="false">brasa-37-facam-tudo-com-amor</guid>
+      <pubDate>Tue, 19 May 2026 11:00:00 GMT</pubDate>
+      <category>Inspiração</category>
+      <description><![CDATA[<p><strong>“Façam tudo com amor.”</strong></p>
+<p>— Bíblia — 1 Coríntios 16:14 <em>(Inspiração)</em></p>
+<p><strong>Reflexão do dia:</strong> Como uma tarefa comum de hoje mudaria se fosse feita com cuidado genuíno?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“As misericórdias do Senhor não têm fim; renovam-se cada manhã. Grande é a tua fidelidade.” — Bíblia — Lamentações 3:22-23</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=36-as-misericordias-do-senhor-nao-tem-fim-renovam-s</link>
+      <guid isPermaLink="false">brasa-36-as-misericordias-do-senhor-nao-tem-fim-renovam-s</guid>
+      <pubDate>Sat, 16 May 2026 11:00:00 GMT</pubDate>
+      <category>Recomeço</category>
+      <description><![CDATA[<p><strong>“As misericórdias do Senhor não têm fim; renovam-se cada manhã. Grande é a tua fidelidade.”</strong></p>
+<p>— Bíblia — Lamentações 3:22-23 <em>(Recomeço)</em></p>
+<p><strong>Reflexão do dia:</strong> Que peso de ontem você pode deixar para trás ao acolher este novo amanhecer?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço e te ajudo.” — Bíblia — Isaías 41:10</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=35-nao-temas-porque-eu-sou-contigo-nao-te-assombres</link>
+      <guid isPermaLink="false">brasa-35-nao-temas-porque-eu-sou-contigo-nao-te-assombres</guid>
+      <pubDate>Wed, 13 May 2026 11:00:00 GMT</pubDate>
+      <category>Coragem</category>
+      <description><![CDATA[<p><strong>“Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço e te ajudo.”</strong></p>
+<p>— Bíblia — Isaías 41:10 <em>(Coragem)</em></p>
+<p><strong>Reflexão do dia:</strong> Que preocupação você pode entregar hoje para voltar a respirar em paz?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Sobre tudo o que se deve guardar, guarda o teu coração, porque dele procedem as saídas da vida.” — Bíblia — Provérbios 4:23</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=34-sobre-tudo-o-que-se-deve-guardar-guarda-o-teu-co</link>
+      <guid isPermaLink="false">brasa-34-sobre-tudo-o-que-se-deve-guardar-guarda-o-teu-co</guid>
+      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <category>Clareza</category>
+      <description><![CDATA[<p><strong>“Sobre tudo o que se deve guardar, guarda o teu coração, porque dele procedem as saídas da vida.”</strong></p>
+<p>— Bíblia — Provérbios 4:23 <em>(Clareza)</em></p>
+<p><strong>Reflexão do dia:</strong> O que tem alimentado sua mente e seu coração nas últimas semanas?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Tudo posso naquele que me fortalece.” — Bíblia — Filipenses 4:13</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=33-tudo-posso-naquele-que-me-fortalece</link>
+      <guid isPermaLink="false">brasa-33-tudo-posso-naquele-que-me-fortalece</guid>
+      <pubDate>Thu, 07 May 2026 11:00:00 GMT</pubDate>
+      <category>Superação</category>
+      <description><![CDATA[<p><strong>“Tudo posso naquele que me fortalece.”</strong></p>
+<p>— Bíblia — Filipenses 4:13 <em>(Superação)</em></p>
+<p><strong>Reflexão do dia:</strong> Qual desafio diante de você pede menos pressa e mais firmeza interior?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“O Senhor é o meu pastor; nada me faltará.” — Bíblia — Salmos 23:1</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=32-o-senhor-e-o-meu-pastor-nada-me-faltara</link>
+      <guid isPermaLink="false">brasa-32-o-senhor-e-o-meu-pastor-nada-me-faltara</guid>
+      <pubDate>Mon, 04 May 2026 11:00:00 GMT</pubDate>
+      <category>Fé</category>
+      <description><![CDATA[<p><strong>“O Senhor é o meu pastor; nada me faltará.”</strong></p>
+<p>— Bíblia — Salmos 23:1 <em>(Fé)</em></p>
+<p><strong>Reflexão do dia:</strong> Onde você pode trocar a ansiedade por confiança serena neste dia?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Sê forte e corajoso; não temas, nem te espantes, porque o Senhor, teu Deus, é contigo por onde quer que andares.” — Bíblia — Josué 1:9</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=31-se-forte-e-corajoso-nao-temas-nem-te-espantes-po</link>
+      <guid isPermaLink="false">brasa-31-se-forte-e-corajoso-nao-temas-nem-te-espantes-po</guid>
+      <pubDate>Fri, 01 May 2026 11:00:00 GMT</pubDate>
+      <category>Coragem</category>
+      <description><![CDATA[<p><strong>“Sê forte e corajoso; não temas, nem te espantes, porque o Senhor, teu Deus, é contigo por onde quer que andares.”</strong></p>
+<p>— Bíblia — Josué 1:9 <em>(Coragem)</em></p>
+<p><strong>Reflexão do dia:</strong> Que passo importante você daria hoje se confiasse que não caminha sozinho?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
     <item>
       <title>“Inspire fundo: você não precisa resolver o ano inteiro hoje, apenas viver bem este dia.” — OpenCaramelo</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=30-inspire-fundo-voce-nao-precisa-resolver-o-ano-in</link>
-      <guid isPermaLink="false">dailyspark-30-inspire-fundo-voce-nao-precisa-resolver-o-ano-in</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=30-inspire-fundo-voce-nao-precisa-resolver-o-ano-in</link>
+      <guid isPermaLink="false">brasa-30-inspire-fundo-voce-nao-precisa-resolver-o-ano-in</guid>
       <pubDate>Mon, 27 Apr 2026 11:00:00 GMT</pubDate>
       <category>Recomeço</category>
       <description><![CDATA[<p><strong>“Inspire fundo: você não precisa resolver o ano inteiro hoje, apenas viver bem este dia.”</strong></p>
-<p>— OpenCaramelo <em>(Recomeço)</em></p>
+<p>— OpenCaramelo <em>(Recomeço)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> O que tornaria o dia de hoje genuinamente bom, simples e suficiente?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
-      <title>“Ideias ganham vida no momento em que deixam de ser rascunho e viram gesto.” — DailySpark</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=29-ideias-ganham-vida-no-momento-em-que-deixam-de-s</link>
-      <guid isPermaLink="false">dailyspark-29-ideias-ganham-vida-no-momento-em-que-deixam-de-s</guid>
+      <title>“Ideias ganham vida no momento em que deixam de ser rascunho e viram gesto.” — Brasa</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=29-ideias-ganham-vida-no-momento-em-que-deixam-de-s</link>
+      <guid isPermaLink="false">brasa-29-ideias-ganham-vida-no-momento-em-que-deixam-de-s</guid>
       <pubDate>Thu, 23 Apr 2026 11:00:00 GMT</pubDate>
       <category>Ação</category>
       <description><![CDATA[<p><strong>“Ideias ganham vida no momento em que deixam de ser rascunho e viram gesto.”</strong></p>
-<p>— DailySpark <em>(Ação)</em></p>
+<p>— Brasa <em>(Ação)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> Qual primeiro rascunho você pode tirar da gaveta hoje?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“A calma em meio ao caos é uma das formas mais raras de força.” — Marco Aurélio</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=28-a-calma-em-meio-ao-caos-e-uma-das-formas-mais-ra</link>
-      <guid isPermaLink="false">dailyspark-28-a-calma-em-meio-ao-caos-e-uma-das-formas-mais-ra</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=28-a-calma-em-meio-ao-caos-e-uma-das-formas-mais-ra</link>
+      <guid isPermaLink="false">brasa-28-a-calma-em-meio-ao-caos-e-uma-das-formas-mais-ra</guid>
       <pubDate>Sun, 19 Apr 2026 11:00:00 GMT</pubDate>
       <category>Superação</category>
       <description><![CDATA[<p><strong>“A calma em meio ao caos é uma das formas mais raras de força.”</strong></p>
 <p>— Marco Aurélio <em>(Superação)</em></p>
 <p><strong>Reflexão do dia:</strong> Como uma respiração profunda pode mudar sua próxima conversa ou decisão?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“Menos promessas grandiosas, mais compromissos cumpridos em silêncio.” — Comunidade OpenCaramelo</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=27-menos-promessas-grandiosas-mais-compromissos-cum</link>
-      <guid isPermaLink="false">dailyspark-27-menos-promessas-grandiosas-mais-compromissos-cum</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=27-menos-promessas-grandiosas-mais-compromissos-cum</link>
+      <guid isPermaLink="false">brasa-27-menos-promessas-grandiosas-mais-compromissos-cum</guid>
       <pubDate>Wed, 15 Apr 2026 11:00:00 GMT</pubDate>
       <category>Ação</category>
       <description><![CDATA[<p><strong>“Menos promessas grandiosas, mais compromissos cumpridos em silêncio.”</strong></p>
-<p>— Comunidade OpenCaramelo <em>(Ação)</em></p>
+<p>— Comunidade OpenCaramelo <em>(Ação)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> Qual promessa feita a si mesmo você pode cumprir antes do fim do dia?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
-      <title>“Celebrar pequenas vitórias ensina a mente a confiar no próprio caminho.” — DailySpark</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=26-celebrar-pequenas-vitorias-ensina-a-mente-a-conf</link>
-      <guid isPermaLink="false">dailyspark-26-celebrar-pequenas-vitorias-ensina-a-mente-a-conf</guid>
+      <title>“Celebrar pequenas vitórias ensina a mente a confiar no próprio caminho.” — Brasa</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=26-celebrar-pequenas-vitorias-ensina-a-mente-a-conf</link>
+      <guid isPermaLink="false">brasa-26-celebrar-pequenas-vitorias-ensina-a-mente-a-conf</guid>
       <pubDate>Sat, 11 Apr 2026 11:00:00 GMT</pubDate>
       <category>Gratidão</category>
       <description><![CDATA[<p><strong>“Celebrar pequenas vitórias ensina a mente a confiar no próprio caminho.”</strong></p>
-<p>— DailySpark <em>(Gratidão)</em></p>
+<p>— Brasa <em>(Gratidão)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> Qual avanço recente você ainda não parou um segundo para comemorar?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“A verdadeira liberdade começa quando você assume a autoria das próprias escolhas.” — Viktor Frankl</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=25-a-verdadeira-liberdade-comeca-quando-voce-assume</link>
-      <guid isPermaLink="false">dailyspark-25-a-verdadeira-liberdade-comeca-quando-voce-assume</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=25-a-verdadeira-liberdade-comeca-quando-voce-assume</link>
+      <guid isPermaLink="false">brasa-25-a-verdadeira-liberdade-comeca-quando-voce-assume</guid>
       <pubDate>Tue, 07 Apr 2026 11:00:00 GMT</pubDate>
       <category>Coragem</category>
       <description><![CDATA[<p><strong>“A verdadeira liberdade começa quando você assume a autoria das próprias escolhas.”</strong></p>
 <p>— Viktor Frankl <em>(Coragem)</em></p>
 <p><strong>Reflexão do dia:</strong> Entre o estímulo e a sua resposta hoje, que escolha consciente você quer fazer?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“O que você faz com carinho nos detalhes define a qualidade da sua obra.” — OpenCaramelo</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=24-o-que-voce-faz-com-carinho-nos-detalhes-define-a</link>
-      <guid isPermaLink="false">dailyspark-24-o-que-voce-faz-com-carinho-nos-detalhes-define-a</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=24-o-que-voce-faz-com-carinho-nos-detalhes-define-a</link>
+      <guid isPermaLink="false">brasa-24-o-que-voce-faz-com-carinho-nos-detalhes-define-a</guid>
       <pubDate>Fri, 03 Apr 2026 11:00:00 GMT</pubDate>
       <category>Inspiração</category>
       <description><![CDATA[<p><strong>“O que você faz com carinho nos detalhes define a qualidade da sua obra.”</strong></p>
-<p>— OpenCaramelo <em>(Inspiração)</em></p>
+<p>— OpenCaramelo <em>(Inspiração)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> Qual pequeno detalhe do seu trabalho hoje merece um cuidado especial?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“A direção importa muito mais do que a velocidade.” — Provérbio</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=23-a-direcao-importa-muito-mais-do-que-a-velocidade</link>
-      <guid isPermaLink="false">dailyspark-23-a-direcao-importa-muito-mais-do-que-a-velocidade</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=23-a-direcao-importa-muito-mais-do-que-a-velocidade</link>
+      <guid isPermaLink="false">brasa-23-a-direcao-importa-muito-mais-do-que-a-velocidade</guid>
       <pubDate>Mon, 30 Mar 2026 11:00:00 GMT</pubDate>
       <category>Foco</category>
       <description><![CDATA[<p><strong>“A direção importa muito mais do que a velocidade.”</strong></p>
 <p>— Provérbio <em>(Foco)</em></p>
 <p><strong>Reflexão do dia:</strong> O ritmo acelerado de hoje está levando você para onde realmente quer chegar?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“Todo mestre já foi um iniciante que decidiu não desistir na primeira dificuldade.” — Robin Sharma</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=22-todo-mestre-ja-foi-um-iniciante-que-decidiu-nao-</link>
-      <guid isPermaLink="false">dailyspark-22-todo-mestre-ja-foi-um-iniciante-que-decidiu-nao-</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=22-todo-mestre-ja-foi-um-iniciante-que-decidiu-nao-</link>
+      <guid isPermaLink="false">brasa-22-todo-mestre-ja-foi-um-iniciante-que-decidiu-nao-</guid>
       <pubDate>Thu, 26 Mar 2026 11:00:00 GMT</pubDate>
       <category>Superação</category>
       <description><![CDATA[<p><strong>“Todo mestre já foi um iniciante que decidiu não desistir na primeira dificuldade.”</strong></p>
 <p>— Robin Sharma <em>(Superação)</em></p>
 <p><strong>Reflexão do dia:</strong> Qual habilidade você está cultivando hoje que ainda pede paciência de iniciante?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“Foque no que está sob seu controle e solte o peso do que não depende de você.” — Epicteto</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=21-foque-no-que-esta-sob-seu-controle-e-solte-o-pes</link>
-      <guid isPermaLink="false">dailyspark-21-foque-no-que-esta-sob-seu-controle-e-solte-o-pes</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=21-foque-no-que-esta-sob-seu-controle-e-solte-o-pes</link>
+      <guid isPermaLink="false">brasa-21-foque-no-que-esta-sob-seu-controle-e-solte-o-pes</guid>
       <pubDate>Sun, 22 Mar 2026 11:00:00 GMT</pubDate>
       <category>Clareza</category>
       <description><![CDATA[<p><strong>“Foque no que está sob seu controle e solte o peso do que não depende de você.”</strong></p>
 <p>— Epicteto <em>(Clareza)</em></p>
 <p><strong>Reflexão do dia:</strong> Dos problemas que ocupam sua mente hoje, quais realmente estão sob sua influência?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“A gentileza que você oferece ao mundo quase sempre encontra um jeito de voltar em paz.” — Comunidade OpenCaramelo</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=20-a-gentileza-que-voce-oferece-ao-mundo-quase-semp</link>
-      <guid isPermaLink="false">dailyspark-20-a-gentileza-que-voce-oferece-ao-mundo-quase-semp</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=20-a-gentileza-que-voce-oferece-ao-mundo-quase-semp</link>
+      <guid isPermaLink="false">brasa-20-a-gentileza-que-voce-oferece-ao-mundo-quase-semp</guid>
       <pubDate>Wed, 18 Mar 2026 11:00:00 GMT</pubDate>
       <category>Gratidão</category>
       <description><![CDATA[<p><strong>“A gentileza que você oferece ao mundo quase sempre encontra um jeito de voltar em paz.”</strong></p>
-<p>— Comunidade OpenCaramelo <em>(Gratidão)</em></p>
+<p>— Comunidade OpenCaramelo <em>(Gratidão)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> Quem hoje ficaria mais leve com uma mensagem sincera sua?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
-      <title>“Recomeçar não é voltar à estaca zero; é partir novamente com a sabedoria da experiência.” — DailySpark</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=19-recomecar-nao-e-voltar-a-estaca-zero-e-partir-no</link>
-      <guid isPermaLink="false">dailyspark-19-recomecar-nao-e-voltar-a-estaca-zero-e-partir-no</guid>
+      <title>“Recomeçar não é voltar à estaca zero; é partir novamente com a sabedoria da experiência.” — Brasa</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=19-recomecar-nao-e-voltar-a-estaca-zero-e-partir-no</link>
+      <guid isPermaLink="false">brasa-19-recomecar-nao-e-voltar-a-estaca-zero-e-partir-no</guid>
       <pubDate>Sat, 14 Mar 2026 11:00:00 GMT</pubDate>
       <category>Recomeço</category>
       <description><![CDATA[<p><strong>“Recomeçar não é voltar à estaca zero; é partir novamente com a sabedoria da experiência.”</strong></p>
-<p>— DailySpark <em>(Recomeço)</em></p>
+<p>— Brasa <em>(Recomeço)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> Que lição valiosa você carrega consigo de algo que não saiu como planejado?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“O entusiasmo inicia a jornada; o caráter e a rotina levam você até o fim.” — Provérbio Moderno</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=18-o-entusiasmo-inicia-a-jornada-o-carater-e-a-roti</link>
-      <guid isPermaLink="false">dailyspark-18-o-entusiasmo-inicia-a-jornada-o-carater-e-a-roti</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=18-o-entusiasmo-inicia-a-jornada-o-carater-e-a-roti</link>
+      <guid isPermaLink="false">brasa-18-o-entusiasmo-inicia-a-jornada-o-carater-e-a-roti</guid>
       <pubDate>Tue, 10 Mar 2026 11:00:00 GMT</pubDate>
       <category>Disciplina</category>
       <description><![CDATA[<p><strong>“O entusiasmo inicia a jornada; o caráter e a rotina levam você até o fim.”</strong></p>
 <p>— Provérbio Moderno <em>(Disciplina)</em></p>
 <p><strong>Reflexão do dia:</strong> O que mantém você em movimento nos dias em que a motivação não aparece?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“Quem aprende a gostar do silêncio descobre respostas que o barulho sempre escondeu.” — Sêneca</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=17-quem-aprende-a-gostar-do-silencio-descobre-respo</link>
-      <guid isPermaLink="false">dailyspark-17-quem-aprende-a-gostar-do-silencio-descobre-respo</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=17-quem-aprende-a-gostar-do-silencio-descobre-respo</link>
+      <guid isPermaLink="false">brasa-17-quem-aprende-a-gostar-do-silencio-descobre-respo</guid>
       <pubDate>Fri, 06 Mar 2026 11:00:00 GMT</pubDate>
       <category>Clareza</category>
       <description><![CDATA[<p><strong>“Quem aprende a gostar do silêncio descobre respostas que o barulho sempre escondeu.”</strong></p>
 <p>— Sêneca <em>(Clareza)</em></p>
 <p><strong>Reflexão do dia:</strong> Você reservou ao menos cinco minutos de silêncio sem telas hoje?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“A criatividade nasce quando você dá permissão para tentar sem medo de errar.” — Brene Brown</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=16-a-criatividade-nasce-quando-voce-da-permissao-pa</link>
-      <guid isPermaLink="false">dailyspark-16-a-criatividade-nasce-quando-voce-da-permissao-pa</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=16-a-criatividade-nasce-quando-voce-da-permissao-pa</link>
+      <guid isPermaLink="false">brasa-16-a-criatividade-nasce-quando-voce-da-permissao-pa</guid>
       <pubDate>Mon, 02 Mar 2026 11:00:00 GMT</pubDate>
       <category>Inspiração</category>
       <description><![CDATA[<p><strong>“A criatividade nasce quando você dá permissão para tentar sem medo de errar.”</strong></p>
 <p>— Brene Brown <em>(Inspiração)</em></p>
 <p><strong>Reflexão do dia:</strong> Que ideia curiosa você testaria hoje se não precisasse impressionar ninguém?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“Não compare o seu capítulo um com o capítulo vinte de outra pessoa.” — Jon Acuff</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=15-nao-compare-o-seu-capitulo-um-com-o-capitulo-vin</link>
-      <guid isPermaLink="false">dailyspark-15-nao-compare-o-seu-capitulo-um-com-o-capitulo-vin</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=15-nao-compare-o-seu-capitulo-um-com-o-capitulo-vin</link>
+      <guid isPermaLink="false">brasa-15-nao-compare-o-seu-capitulo-um-com-o-capitulo-vin</guid>
       <pubDate>Thu, 26 Feb 2026 11:00:00 GMT</pubDate>
       <category>Clareza</category>
       <description><![CDATA[<p><strong>“Não compare o seu capítulo um com o capítulo vinte de outra pessoa.”</strong></p>
 <p>— Jon Acuff <em>(Clareza)</em></p>
 <p><strong>Reflexão do dia:</strong> Como muda o seu ânimo quando você mede seu progresso apenas contra quem você era ontem?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“Proteja sua atenção com o mesmo cuidado com que protege o seu tempo.” — Cal Newport</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=14-proteja-sua-atencao-com-o-mesmo-cuidado-com-que-</link>
-      <guid isPermaLink="false">dailyspark-14-proteja-sua-atencao-com-o-mesmo-cuidado-com-que-</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=14-proteja-sua-atencao-com-o-mesmo-cuidado-com-que-</link>
+      <guid isPermaLink="false">brasa-14-proteja-sua-atencao-com-o-mesmo-cuidado-com-que-</guid>
       <pubDate>Sun, 22 Feb 2026 11:00:00 GMT</pubDate>
       <category>Foco</category>
       <description><![CDATA[<p><strong>“Proteja sua atenção com o mesmo cuidado com que protege o seu tempo.”</strong></p>
 <p>— Cal Newport <em>(Foco)</em></p>
 <p><strong>Reflexão do dia:</strong> Qual distração silenciosa tem roubado a sua melhor energia nesta semana?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“Clareza vem da ação, não da ruminação interminável.” — Marie Forleo</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=13-clareza-vem-da-acao-nao-da-ruminacao-interminave</link>
-      <guid isPermaLink="false">dailyspark-13-clareza-vem-da-acao-nao-da-ruminacao-interminave</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=13-clareza-vem-da-acao-nao-da-ruminacao-interminave</link>
+      <guid isPermaLink="false">brasa-13-clareza-vem-da-acao-nao-da-ruminacao-interminave</guid>
       <pubDate>Wed, 18 Feb 2026 11:00:00 GMT</pubDate>
       <category>Clareza</category>
       <description><![CDATA[<p><strong>“Clareza vem da ação, não da ruminação interminável.”</strong></p>
 <p>— Marie Forleo <em>(Clareza)</em></p>
 <p><strong>Reflexão do dia:</strong> Que pequeno experimento prático pode responder à dúvida que está na sua cabeça?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“Você já superou 100% dos dias difíceis que enfrentou até aqui.” — Comunidade OpenCaramelo</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=12-voce-ja-superou-100-dos-dias-dificeis-que-enfren</link>
-      <guid isPermaLink="false">dailyspark-12-voce-ja-superou-100-dos-dias-dificeis-que-enfren</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=12-voce-ja-superou-100-dos-dias-dificeis-que-enfren</link>
+      <guid isPermaLink="false">brasa-12-voce-ja-superou-100-dos-dias-dificeis-que-enfren</guid>
       <pubDate>Sat, 14 Feb 2026 11:00:00 GMT</pubDate>
       <category>Superação</category>
       <description><![CDATA[<p><strong>“Você já superou 100% dos dias difíceis que enfrentou até aqui.”</strong></p>
-<p>— Comunidade OpenCaramelo <em>(Superação)</em></p>
+<p>— Comunidade OpenCaramelo <em>(Superação)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> Que força você descobriu em si mesmo na última tempestade que atravessou?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“O progresso de 1% ao dia parece invisível na primeira semana e imparável no primeiro ano.” — James Clear</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=11-o-progresso-de-1-ao-dia-parece-invisivel-na-prim</link>
-      <guid isPermaLink="false">dailyspark-11-o-progresso-de-1-ao-dia-parece-invisivel-na-prim</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=11-o-progresso-de-1-ao-dia-parece-invisivel-na-prim</link>
+      <guid isPermaLink="false">brasa-11-o-progresso-de-1-ao-dia-parece-invisivel-na-prim</guid>
       <pubDate>Tue, 10 Feb 2026 11:00:00 GMT</pubDate>
       <category>Disciplina</category>
       <description><![CDATA[<p><strong>“O progresso de 1% ao dia parece invisível na primeira semana e imparável no primeiro ano.”</strong></p>
 <p>— James Clear <em>(Disciplina)</em></p>
 <p><strong>Reflexão do dia:</strong> Onde você estará daqui a 365 dias se mantiver o ritmo de hoje?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
-      <title>“Grandes mudanças começam no instante em que você decide fazer diferente hoje.” — DailySpark</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=10-grandes-mudancas-comecam-no-instante-em-que-voce</link>
-      <guid isPermaLink="false">dailyspark-10-grandes-mudancas-comecam-no-instante-em-que-voce</guid>
+      <title>“Grandes mudanças começam no instante em que você decide fazer diferente hoje.” — Brasa</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=10-grandes-mudancas-comecam-no-instante-em-que-voce</link>
+      <guid isPermaLink="false">brasa-10-grandes-mudancas-comecam-no-instante-em-que-voce</guid>
       <pubDate>Fri, 06 Feb 2026 11:00:00 GMT</pubDate>
       <category>Coragem</category>
       <description><![CDATA[<p><strong>“Grandes mudanças começam no instante em que você decide fazer diferente hoje.”</strong></p>
-<p>— DailySpark <em>(Coragem)</em></p>
+<p>— Brasa <em>(Coragem)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> Qual padrão antigo você escolhe interromper a partir deste exato momento?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“A gratidão transforma o que temos hoje em mais do que suficiente.” — Melody Beattie</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=9-a-gratidao-transforma-o-que-temos-hoje-em-mais-d</link>
-      <guid isPermaLink="false">dailyspark-9-a-gratidao-transforma-o-que-temos-hoje-em-mais-d</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=9-a-gratidao-transforma-o-que-temos-hoje-em-mais-d</link>
+      <guid isPermaLink="false">brasa-9-a-gratidao-transforma-o-que-temos-hoje-em-mais-d</guid>
       <pubDate>Mon, 02 Feb 2026 11:00:00 GMT</pubDate>
       <category>Gratidão</category>
       <description><![CDATA[<p><strong>“A gratidão transforma o que temos hoje em mais do que suficiente.”</strong></p>
 <p>— Melody Beattie <em>(Gratidão)</em></p>
 <p><strong>Reflexão do dia:</strong> Cite três coisas pequenas que aconteceram nas últimas 24 horas pelas quais você é grato.</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“Descanse se precisar, mas nunca desista do caminho que faz sentido para você.” — Comunidade OpenCaramelo</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=8-descanse-se-precisar-mas-nunca-desista-do-caminh</link>
-      <guid isPermaLink="false">dailyspark-8-descanse-se-precisar-mas-nunca-desista-do-caminh</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=8-descanse-se-precisar-mas-nunca-desista-do-caminh</link>
+      <guid isPermaLink="false">brasa-8-descanse-se-precisar-mas-nunca-desista-do-caminh</guid>
       <pubDate>Thu, 29 Jan 2026 11:00:00 GMT</pubDate>
       <category>Superação</category>
       <description><![CDATA[<p><strong>“Descanse se precisar, mas nunca desista do caminho que faz sentido para você.”</strong></p>
-<p>— Comunidade OpenCaramelo <em>(Superação)</em></p>
+<p>— Comunidade OpenCaramelo <em>(Superação)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> Você precisa de uma pausa restauradora ou de mudar de direção?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
-      <title>“Quando você cuida do processo, o resultado vira consequência natural.” — DailySpark</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=7-quando-voce-cuida-do-processo-o-resultado-vira-c</link>
-      <guid isPermaLink="false">dailyspark-7-quando-voce-cuida-do-processo-o-resultado-vira-c</guid>
+      <title>“Quando você cuida do processo, o resultado vira consequência natural.” — Brasa</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=7-quando-voce-cuida-do-processo-o-resultado-vira-c</link>
+      <guid isPermaLink="false">brasa-7-quando-voce-cuida-do-processo-o-resultado-vira-c</guid>
       <pubDate>Sun, 25 Jan 2026 11:00:00 GMT</pubDate>
       <category>Foco</category>
       <description><![CDATA[<p><strong>“Quando você cuida do processo, o resultado vira consequência natural.”</strong></p>
-<p>— DailySpark <em>(Foco)</em></p>
+<p>— Brasa <em>(Foco)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> Em vez de olhar só para a linha de chegada, como você pode melhorar o passo de hoje?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“A disciplina é a ponte silenciosa entre seus objetivos e suas conquistas.” — Jim Rohn</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=6-a-disciplina-e-a-ponte-silenciosa-entre-seus-obj</link>
-      <guid isPermaLink="false">dailyspark-6-a-disciplina-e-a-ponte-silenciosa-entre-seus-obj</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=6-a-disciplina-e-a-ponte-silenciosa-entre-seus-obj</link>
+      <guid isPermaLink="false">brasa-6-a-disciplina-e-a-ponte-silenciosa-entre-seus-obj</guid>
       <pubDate>Wed, 21 Jan 2026 11:00:00 GMT</pubDate>
       <category>Disciplina</category>
       <description><![CDATA[<p><strong>“A disciplina é a ponte silenciosa entre seus objetivos e suas conquistas.”</strong></p>
 <p>— Jim Rohn <em>(Disciplina)</em></p>
 <p><strong>Reflexão do dia:</strong> Qual hábito discreto tem sustentado os seus melhores dias?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
-      <title>“Cada manhã traz uma página em branco. Escolha escrever algo de que você se orgulhe.” — DailySpark</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=5-cada-manha-traz-uma-pagina-em-branco-escolha-esc</link>
-      <guid isPermaLink="false">dailyspark-5-cada-manha-traz-uma-pagina-em-branco-escolha-esc</guid>
+      <title>“Cada manhã traz uma página em branco. Escolha escrever algo de que você se orgulhe.” — Brasa</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=5-cada-manha-traz-uma-pagina-em-branco-escolha-esc</link>
+      <guid isPermaLink="false">brasa-5-cada-manha-traz-uma-pagina-em-branco-escolha-esc</guid>
       <pubDate>Sat, 17 Jan 2026 11:00:00 GMT</pubDate>
       <category>Recomeço</category>
       <description><![CDATA[<p><strong>“Cada manhã traz uma página em branco. Escolha escrever algo de que você se orgulhe.”</strong></p>
-<p>— DailySpark <em>(Recomeço)</em></p>
+<p>— Brasa <em>(Recomeço)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> Se hoje fosse um capítulo do seu livro, qual seria o título dele?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“Não espere condições perfeitas para começar; começar melhora as condições.” — Alan Cohen</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=4-nao-espere-condicoes-perfeitas-para-comecar-come</link>
-      <guid isPermaLink="false">dailyspark-4-nao-espere-condicoes-perfeitas-para-comecar-come</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=4-nao-espere-condicoes-perfeitas-para-comecar-come</link>
+      <guid isPermaLink="false">brasa-4-nao-espere-condicoes-perfeitas-para-comecar-come</guid>
       <pubDate>Tue, 13 Jan 2026 11:00:00 GMT</pubDate>
       <category>Ação</category>
       <description><![CDATA[<p><strong>“Não espere condições perfeitas para começar; começar melhora as condições.”</strong></p>
 <p>— Alan Cohen <em>(Ação)</em></p>
 <p><strong>Reflexão do dia:</strong> O que você está adiando esperando o &quot;momento ideal&quot; que nunca chega?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“Feito com constância supera perfeito que nunca saiu do papel.” — Comunidade OpenCaramelo</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=3-feito-com-constancia-supera-perfeito-que-nunca-s</link>
-      <guid isPermaLink="false">dailyspark-3-feito-com-constancia-supera-perfeito-que-nunca-s</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=3-feito-com-constancia-supera-perfeito-que-nunca-s</link>
+      <guid isPermaLink="false">brasa-3-feito-com-constancia-supera-perfeito-que-nunca-s</guid>
       <pubDate>Fri, 09 Jan 2026 11:00:00 GMT</pubDate>
       <category>Foco</category>
       <description><![CDATA[<p><strong>“Feito com constância supera perfeito que nunca saiu do papel.”</strong></p>
-<p>— Comunidade OpenCaramelo <em>(Foco)</em></p>
+<p>— Comunidade OpenCaramelo <em>(Foco)</em> · <span>[IA]</span></p>
 <p><strong>Reflexão do dia:</strong> Qual projeto parado merece uma versão simples e entregue ainda esta semana?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“A coragem não é a ausência do medo, mas a decisão de avançar apesar dele.” — Ambrose Redmoon</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=2-a-coragem-nao-e-a-ausencia-do-medo-mas-a-decisao</link>
-      <guid isPermaLink="false">dailyspark-2-a-coragem-nao-e-a-ausencia-do-medo-mas-a-decisao</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=2-a-coragem-nao-e-a-ausencia-do-medo-mas-a-decisao</link>
+      <guid isPermaLink="false">brasa-2-a-coragem-nao-e-a-ausencia-do-medo-mas-a-decisao</guid>
       <pubDate>Mon, 05 Jan 2026 11:00:00 GMT</pubDate>
       <category>Coragem</category>
       <description><![CDATA[<p><strong>“A coragem não é a ausência do medo, mas a decisão de avançar apesar dele.”</strong></p>
 <p>— Ambrose Redmoon <em>(Coragem)</em></p>
 <p><strong>Reflexão do dia:</strong> O que você faria hoje se soubesse que o medo é apenas um sinal de crescimento?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
     <item>
       <title>“Pequenos passos consistentes todos os dias constroem resultados extraordinários.” — Provérbio</title>
-      <link>https://dailyspark.opencaramelo.com/#explorar?q=1-pequenos-passos-consistentes-todos-os-dias-const</link>
-      <guid isPermaLink="false">dailyspark-1-pequenos-passos-consistentes-todos-os-dias-const</guid>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=1-pequenos-passos-consistentes-todos-os-dias-const</link>
+      <guid isPermaLink="false">brasa-1-pequenos-passos-consistentes-todos-os-dias-const</guid>
       <pubDate>Thu, 01 Jan 2026 11:00:00 GMT</pubDate>
       <category>Disciplina</category>
       <description><![CDATA[<p><strong>“Pequenos passos consistentes todos os dias constroem resultados extraordinários.”</strong></p>
 <p>— Provérbio <em>(Disciplina)</em></p>
 <p><strong>Reflexão do dia:</strong> Qual ação simples de 10 minutos você pode repetir hoje para honrar o seu futuro?</p>
-<p>Envie sua frase para a curadoria em <a href="mailto:contato@opencaramelo.com">contato@opencaramelo.com</a>.</p>]]></description>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A relação do conhecimento e da preguiça é como uma balança: se um pender, o outro sobe.” — Daniel Douglas Melo Gomes Neto</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=96-a-relacao-do-conhecimento-e-da-preguica-e-como-u</link>
+      <guid isPermaLink="false">brasa-96-a-relacao-do-conhecimento-e-da-preguica-e-como-u</guid>
+      <pubDate>Sat, 14 Mar 2020 11:00:00 GMT</pubDate>
+      <category>Disciplina</category>
+      <description><![CDATA[<p><strong>“A relação do conhecimento e da preguiça é como uma balança: se um pender, o outro sobe.”</strong></p>
+<p>— Daniel Douglas Melo Gomes Neto <em>(Disciplina)</em></p>
+<p><strong>Reflexão do dia:</strong> Para qual lado a sua balança tem pendido mais nesta semana?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Pensar é como comer: se exagerar passa mal e se faltar passa fome.” — Daniel Douglas Melo Gomes Neto</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=97-pensar-e-como-comer-se-exagerar-passa-mal-e-se-f</link>
+      <guid isPermaLink="false">brasa-97-pensar-e-como-comer-se-exagerar-passa-mal-e-se-f</guid>
+      <pubDate>Sat, 14 Mar 2020 11:00:00 GMT</pubDate>
+      <category>Clareza</category>
+      <description><![CDATA[<p><strong>“Pensar é como comer: se exagerar passa mal e se faltar passa fome.”</strong></p>
+<p>— Daniel Douglas Melo Gomes Neto <em>(Clareza)</em></p>
+<p><strong>Reflexão do dia:</strong> Onde você precisa de equilíbrio hoje — pensar um pouco mais antes de agir ou parar de pensar demais?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A vida funciona como uma árvore: os frutos brotam, florescem, amadurecem e caem no final, dando lugar a um novo.” — Daniel Douglas Melo Gomes Neto</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=98-a-vida-funciona-como-uma-arvore-os-frutos-brotam</link>
+      <guid isPermaLink="false">brasa-98-a-vida-funciona-como-uma-arvore-os-frutos-brotam</guid>
+      <pubDate>Sat, 14 Mar 2020 11:00:00 GMT</pubDate>
+      <category>Recomeço</category>
+      <description><![CDATA[<p><strong>“A vida funciona como uma árvore: os frutos brotam, florescem, amadurecem e caem no final, dando lugar a um novo.”</strong></p>
+<p>— Daniel Douglas Melo Gomes Neto <em>(Recomeço)</em></p>
+<p><strong>Reflexão do dia:</strong> Que ciclo já cumpriu o seu papel na sua vida para dar espaço ao que está brotando agora?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Se o pensamento move montanhas, a dedicação move galáxias!” — Daniel Douglas Melo Gomes Neto</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=91-se-o-pensamento-move-montanhas-a-dedicacao-move-</link>
+      <guid isPermaLink="false">brasa-91-se-o-pensamento-move-montanhas-a-dedicacao-move-</guid>
+      <pubDate>Sun, 08 Mar 2020 11:00:00 GMT</pubDate>
+      <category>Disciplina</category>
+      <description><![CDATA[<p><strong>“Se o pensamento move montanhas, a dedicação move galáxias!”</strong></p>
+<p>— Daniel Douglas Melo Gomes Neto <em>(Disciplina)</em></p>
+<p><strong>Reflexão do dia:</strong> Onde a sua dedicação constante pode levar você muito além do que imaginava?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Aprendemos com a derrota para que a próxima vitória seja mais emocionante.” — Daniel Douglas Melo Gomes Neto</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=92-aprendemos-com-a-derrota-para-que-a-proxima-vito</link>
+      <guid isPermaLink="false">brasa-92-aprendemos-com-a-derrota-para-que-a-proxima-vito</guid>
+      <pubDate>Sun, 08 Mar 2020 11:00:00 GMT</pubDate>
+      <category>Superação</category>
+      <description><![CDATA[<p><strong>“Aprendemos com a derrota para que a próxima vitória seja mais emocionante.”</strong></p>
+<p>— Daniel Douglas Melo Gomes Neto <em>(Superação)</em></p>
+<p><strong>Reflexão do dia:</strong> Que tropeço passado preparou você para valorizar ainda mais o que está construindo hoje?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“Sonhar é bom, só cuidado com os aviões.” — Daniel Douglas Melo Gomes Neto</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=93-sonhar-e-bom-so-cuidado-com-os-avioes</link>
+      <guid isPermaLink="false">brasa-93-sonhar-e-bom-so-cuidado-com-os-avioes</guid>
+      <pubDate>Sun, 08 Mar 2020 11:00:00 GMT</pubDate>
+      <category>Inspiração</category>
+      <description><![CDATA[<p><strong>“Sonhar é bom, só cuidado com os aviões.”</strong></p>
+<p>— Daniel Douglas Melo Gomes Neto <em>(Inspiração)</em></p>
+<p><strong>Reflexão do dia:</strong> Como manter os pés atentos no presente sem perder a coragem de voar alto?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“O céu não é o limite: não reduza, restrinja ou diminua o seu conhecimento — explore-o até as galáxias!” — Daniel Douglas Melo Gomes Neto</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=94-o-ceu-nao-e-o-limite-nao-reduza-restrinja-ou-dim</link>
+      <guid isPermaLink="false">brasa-94-o-ceu-nao-e-o-limite-nao-reduza-restrinja-ou-dim</guid>
+      <pubDate>Sun, 08 Mar 2020 11:00:00 GMT</pubDate>
+      <category>Sabedoria</category>
+      <description><![CDATA[<p><strong>“O céu não é o limite: não reduza, restrinja ou diminua o seu conhecimento — explore-o até as galáxias!”</strong></p>
+<p>— Daniel Douglas Melo Gomes Neto <em>(Sabedoria)</em></p>
+<p><strong>Reflexão do dia:</strong> Que curiosidade você deixou de lado e pode voltar a explorar hoje sem impor limites?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
+    </item>
+    <item>
+      <title>“A vida é como uma corda: às vezes ela segue reto sem problemas, às vezes quebra muito cedo, às vezes queima e fica manchada, e muitas das vezes dá nós que o tempo tira.” — Daniel Douglas Melo Gomes Neto</title>
+      <link>https://brasa.opencaramelo.com/pt-br/explorar?q=95-a-vida-e-como-uma-corda-as-vezes-ela-segue-reto-</link>
+      <guid isPermaLink="false">brasa-95-a-vida-e-como-uma-corda-as-vezes-ela-segue-reto-</guid>
+      <pubDate>Sun, 08 Mar 2020 11:00:00 GMT</pubDate>
+      <category>Superação</category>
+      <description><![CDATA[<p><strong>“A vida é como uma corda: às vezes ela segue reto sem problemas, às vezes quebra muito cedo, às vezes queima e fica manchada, e muitas das vezes dá nós que o tempo tira.”</strong></p>
+<p>— Daniel Douglas Melo Gomes Neto <em>(Superação)</em></p>
+<p><strong>Reflexão do dia:</strong> Qual nó da sua vida atual pede menos desespero e um pouco mais de tempo e paciência?</p>
+<p>Envie sua frase para a curadoria em <a href="mailto:brasa@opencaramelo.dev">brasa@opencaramelo.dev</a>.</p>]]></description>
     </item>
   </channel>
 </rss>
